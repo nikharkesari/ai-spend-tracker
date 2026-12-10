@@ -1,0 +1,51 @@
+snapshot_date,task,metric,rank,model,provider,share_pct,change_pts
+2026-11-30,Implementation,spend,1,Claude Opus 5.5,anthropic,19.9,-3.2
+2026-11-30,Implementation,spend,2,Gemini 4 Neon,google,9.9,9.9
+2026-11-30,Implementation,spend,3,Kimi K3.1 Pro,moonshotai,9.0,8.4
+2026-11-30,Implementation,spend,4,Claude Fable 5.2,anthropic,6.3,6.3
+2026-11-30,Implementation,spend,5,DeepSeek V4.1 Flash 1017,deepseek,6.1,5.3
+2026-11-30,Implementation,spend,6,Gemini 4 Carbon,google,5.4,5.4
+2026-11-30,Implementation,spend,7,Claude Sonnet 5.5,anthropic,4.0,-1.5
+2026-11-30,Implementation,spend,8,GLM 5.3,z-ai,3.7,-1.8
+2026-11-30,Implementation,spend,9,GPT-6.1 Sol,openai,3.5,0.8
+2026-11-30,Implementation,spend,10,GPT-6.2 Astra,openai,2.3,2.3
+2026-12-04,Implementation,spend,1,Claude Opus 5.5,anthropic,19.7,-5.2
+2026-12-04,Implementation,spend,2,Gemini 4 Neon,google,12.4,12.4
+2026-12-04,Implementation,spend,3,Kimi K3.1 Pro,moonshotai,9.5,8.0
+2026-12-04,Implementation,spend,4,DeepSeek V4.1 Flash 1017,deepseek,6.4,5.1
+2026-12-04,Implementation,spend,5,Claude Fable 5.2,anthropic,5.9,5.9
+2026-12-04,Implementation,spend,6,Gemini 4 Carbon,google,4.8,4.8
+2026-12-04,Implementation,spend,7,Claude Sonnet 5.5,anthropic,3.8,-2.3
+2026-12-04,Implementation,spend,8,GLM 5.3,z-ai,3.6,-1.3
+2026-12-04,Implementation,spend,9,GPT-6.2 Astra,openai,2.8,2.8
+2026-12-04,Implementation,spend,10,GPT-6.1 Sol,openai,2.8,-0.3
+2026-12-04,Implementation,tokens,1,DeepSeek V4.1 Flash 1017,deepseek,39.5,30.8
+2026-12-04,Implementation,tokens,2,Hy4 flash,tencent,16.6,16.6
+2026-12-04,Implementation,tokens,3,DeepSeek V4.1 Flash,deepseek,5.0,-18.8
+2026-12-04,Implementation,tokens,4,GLM 5.3 Flash,z-ai,3.5,-4.9
+2026-12-04,Implementation,tokens,5,Muse Spark 1.3 Contributor,meta,2.7,-0.6
+2026-12-04,Implementation,tokens,6,Claude Opus 5.5,anthropic,2.4,-0.8
+2026-12-04,Implementation,tokens,7,Kimi K3.1 Pro,moonshotai,2.3,1.7
+2026-12-04,Implementation,tokens,8,GPT-6 Luna,openai,2.3,-2.1
+2026-12-04,Implementation,tokens,9,MiniMax M3.1 Flash,minimax,1.6,0.9
+2026-12-04,Implementation,tokens,10,Gemini 4 Neon,google,1.4,1.4
+2026-12-10,Implementation,spend,1,Claude Opus 5.5,anthropic,19.6,-6.4
+2026-12-10,Implementation,spend,2,Gemini 4 Neon,google,11.5,11.5
+2026-12-10,Implementation,spend,3,Kimi K3.1 Pro,moonshotai,11.0,6.6
+2026-12-10,Implementation,spend,4,Claude Fable 5.2,anthropic,5.9,5.8
+2026-12-10,Implementation,spend,5,DeepSeek V4.1 Flash 1017,deepseek,5.6,3.2
+2026-12-10,Implementation,spend,6,Gemini 4 Carbon,google,4.2,4.2
+2026-12-10,Implementation,spend,7,Claude Sonnet 5.5,anthropic,3.6,-3.2
+2026-12-10,Implementation,spend,8,GPT-6.2 Astra,openai,3.4,3.4
+2026-12-10,Implementation,spend,9,GLM 5.3,z-ai,3.1,-1.8
+2026-12-10,Implementation,spend,10,GPT-6.2 Sol,openai,2.6,2.6
+2026-12-10,Implementation,tokens,1,DeepSeek V4.1 Flash 1017,deepseek,38.6,21.5
+2026-12-10,Implementation,tokens,2,Hy4 flash,tencent,15.0,15.0
+2026-12-10,Implementation,tokens,3,DeepSeek V4.1 Flash,deepseek,4.8,-10.8
+2026-12-10,Implementation,tokens,4,GLM 5.3 Flash,z-ai,3.5,-4.8
+2026-12-10,Implementation,tokens,5,Muse Spark 1.3 Contributor,meta,2.8,-1.0
+2026-12-10,Implementation,tokens,6,Claude Opus 5.5,anthropic,2.7,-0.9
+2026-12-10,Implementation,tokens,7,Kimi K3.1 Pro,moonshotai,2.7,1.1
+2026-12-10,Implementation,tokens,8,GPT-6 Luna,openai,2.3,-1.8
+2026-12-10,Implementation,tokens,9,MiniMax M3.1 Flash,minimax,1.6,0.3
+2026-12-10,Implementation,tokens,10,Gemini 4 Neon,google,1.5,1.5

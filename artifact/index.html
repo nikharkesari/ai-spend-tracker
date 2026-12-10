@@ -1,0 +1,413 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .ms { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .ms h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ms h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .ms-lede { max-width: 70ch; line-height: 1.55; margin: var(--cds-gap-sm) 0 0; }
+  .ms-lede b { font-variant-numeric: tabular-nums; }
+  .ms-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; max-width: 72ch; line-height: 1.5; }
+  .ms-scope { margin-top: var(--cds-gap-sm); border-left: 2px solid var(--color-border-line); padding-left: var(--cds-pad-md); }
+  .ms-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-md); }
+  .ms-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; min-width: 0; }
+  .ms-tile .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ms-tile .val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+  .ms-tile .chg { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; color: var(--color-fg-muted); line-height: 1.4; }
+  .ms-sec { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .ms-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; justify-content: space-between; }
+  .ms-chart { position: relative; min-height: 160px; min-width: 0; }
+  .ms-chart svg { display: block; width: 100%; overflow: visible; }
+  .ms-chart text { font-size: var(--cds-font-size-caption); fill: var(--color-fg); }
+  .ms-chart .axis text, .ms-chart text.muted { fill: var(--cds-text-secondary); }
+  .ms-chart .axis path, .ms-chart .axis line { stroke: var(--cds-chart-axis); }
+  .ms-chart .grid line { stroke: var(--cds-chart-grid); }
+  .ms-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ms-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ms-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .ms-sw.hatch { opacity: .45; }
+  .ms-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+  .ms-tip .t { color: var(--cds-text-secondary); }
+  .ms-tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .ms table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ms th, .ms td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .ms th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); background: var(--color-panel); }
+  .ms th:first-child, .ms td:first-child { text-align: left; }
+  .ms tbody tr:last-child td { border-bottom: 0; }
+  .ms td .grp { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .ms-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .ms details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
+  .ms details ul { margin: var(--cds-gap-xs) 0 0; padding-left: 1.2em; max-width: 76ch; }
+  .ms details li { margin-bottom: 4px; }
+</style>
+
+<div class="ms">
+  <header id="top">
+    <h1>AI Model Spend Tracker</h1>
+    <p class="ms-lede">In coding (OpenRouter's Implementation task, snapshot of <b data-draw="t-date" data-source="kpis" data-field="snapshot_date" data-row="0">—</b>), Anthropic models take <b data-draw="t-aspend" data-source="kpis" data-field="anth_spend" data-row="0">—</b>% of the money, while the token top 10 shows them handling just <b data-draw="t-atok" data-source="kpis" data-field="anth_tokens" data-row="0">—</b>% of the work. A Claude Opus 5.5 token costs about <b data-draw="t-prem" data-source="kpis" data-field="opus_vs_deepseek" data-row="0">—</b>× a DeepSeek V4.1 Flash 1017 token. Across all OpenRouter usage in the week of <b data-draw="t-week" data-source="kpis" data-field="last_week" data-row="0">—</b>, Anthropic handled <b data-draw="t-all" data-source="kpis" data-field="anth_all_tokens" data-row="0">—</b>% of tokens.</p>
+    <p class="ms-sub ms-scope">Who this covers: developers, startups and apps that route AI calls through OpenRouter. Large companies that buy directly from Anthropic, OpenAI or Google, and people on monthly plans such as Claude Code or ChatGPT, are mostly not in this data.</p>
+  </header>
+
+  <section class="ms-tiles" id="kpis" aria-label="Headline figures">
+    <div class="ms-tile" id="kpi-spend">
+      <span class="lbl">Anthropic share of coding spend</span>
+      <span class="val"><span data-draw="k-aspend" data-source="kpis" data-field="anth_spend" data-row="0">—</span>%</span>
+      <span class="chg"><span data-draw="k-aspend-c" data-source="kpis" data-field="anth_spend_chg" data-row="0">—</span> pts vs OpenRouter's previous window</span>
+    </div>
+    <div class="ms-tile" id="kpi-tokens">
+      <span class="lbl">Anthropic share of coding tokens (top 10 only, so a minimum)</span>
+      <span class="val"><span data-draw="k-atok" data-source="kpis" data-field="anth_tokens" data-row="0">—</span>%</span>
+      <span class="chg"><span data-draw="k-atok-c" data-source="kpis" data-field="anth_tokens_chg" data-row="0">—</span> pts vs previous window</span>
+    </div>
+    <div class="ms-tile" id="kpi-premium">
+      <span class="lbl">Price paid per token, Opus 5.5 vs DeepSeek V4.1 Flash 1017</span>
+      <span class="val"><span data-draw="k-prem" data-source="kpis" data-field="opus_vs_deepseek" data-row="0">—</span>×</span>
+      <span class="chg">Coding only. Share of spend ÷ share of tokens.</span>
+    </div>
+    <div class="ms-tile" id="kpi-all">
+      <span class="lbl">Anthropic share of all OpenRouter tokens</span>
+      <span class="val"><span data-draw="k-all" data-source="kpis" data-field="anth_all_tokens" data-row="0">—</span>%</span>
+      <span class="chg">Week of <span data-draw="k-all-w" data-source="kpis" data-field="last_week" data-row="0">—</span>, all tasks</span>
+    </div>
+  </section>
+
+  <section class="ms-sec" id="money-vs-work">
+    <h2>Coding: who gets the money vs who does the work</h2>
+    <p class="ms-sub">Implementation task, latest snapshot. Top-10 models summed by company, so the totals don't reach 100%.</p>
+    <div class="ms-legend" aria-hidden="true">
+      <span><i class="ms-sw" data-sw="0"></i>Share of spend</span>
+      <span><i class="ms-sw hatch" data-sw="0"></i>Share of tokens</span>
+    </div>
+    <div class="ms-chart" data-draw="mvw" data-source="coding_groups"></div>
+  </section>
+
+  <section class="ms-sec" id="coding-models">
+    <h2>Coding models: share of spend, share of tokens and price</h2>
+    <p class="ms-sub">"Price paid" is share of spend ÷ share of tokens: 1.0× is the average price per token in this task, 8× means eight times the average. A dash means the model isn't in that top 10. List prices are per million tokens on OpenRouter today.</p>
+    <div class="ms-tablewrap">
+      <table data-source="coding_models" data-row-key="model" aria-label="Coding models table">
+        <thead>
+          <tr>
+            <th data-field="model">Model</th>
+            <th data-field="spend_pct">Spend %</th>
+            <th data-field="tokens_pct">Tokens %</th>
+            <th data-field="price_paid">Price paid</th>
+            <th data-field="input_per_m">List input $/M</th>
+            <th data-field="output_per_m">List output $/M</th>
+          </tr>
+        </thead>
+        <tbody data-draw="models-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ms-sec" id="usage-trend">
+    <div class="ms-row">
+      <h2>Share of tokens by company, weekly since January 2025</h2>
+      <select class="dash-select" id="cat-select" aria-label="Usage category">
+        <option value="all">All usage</option>
+        <option value="programming">Programming only</option>
+      </select>
+    </div>
+    <p class="ms-sub">From OpenRouter's Datasets API: tokens processed each week by the top 50 models plus all others. Chinese labs other than DeepSeek are grouped together.</p>
+    <div class="ms-legend" aria-hidden="true">
+      <span><i class="ms-sw" data-group="Anthropic"></i>Anthropic</span>
+      <span><i class="ms-sw" data-group="OpenAI"></i>OpenAI</span>
+      <span><i class="ms-sw" data-group="Google"></i>Google</span>
+      <span><i class="ms-sw" data-group="DeepSeek"></i>DeepSeek</span>
+      <span><i class="ms-sw" data-group="Other Chinese labs"></i>Other Chinese labs</span>
+      <span><i class="ms-sw" data-group="Everyone else"></i>Everyone else</span>
+    </div>
+    <div class="ms-chart" data-draw="trend" data-source="usage_groups" style="min-height: 280px"></div>
+  </section>
+
+  <section class="ms-sec" id="coding-snapshots">
+    <h2>Coding spend share by company, per snapshot</h2>
+    <p class="ms-sub">OpenRouter has no feed or history for the task chart, so each point is a copy taken from the website. Points build up as new snapshots are added.</p>
+    <div class="ms-chart" data-draw="snaps" data-source="coding_groups" style="min-height: 220px"></div>
+  </section>
+
+  <details id="notes">
+    <summary>About these numbers</summary>
+    <ul>
+      <li>Usage history and list prices: OpenRouter's official Datasets API and Models API. Source: OpenRouter (openrouter.ai/rankings). Licensed CC BY 4.0.</li>
+      <li>Task spend and token shares: copied by hand from the "Top models by task" chart on openrouter.ai/rankings. The 30 Nov snapshot comes from the LinkedIn post's screenshot. OpenRouter estimates tasks with a classifier on a sample of prompts and doesn't state the comparison window.</li>
+      <li>"Price paid" uses real spending, so it reflects caching discounts and the mix of input and output tokens. It works only for models in both top-10 lists.</li>
+      <li>List prices on OpenRouter change often. Each update saves the day's prices, so price history builds up over time.</li>
+      <li>Weeks run Monday to Sunday. The current, incomplete week is left out.</li>
+      <li>Chinese labs other than DeepSeek: Moonshot (Kimi), Z.ai (GLM), Qwen, MiniMax, Tencent, Xiaomi, StepFun, Baidu, ByteDance, inclusionAI.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  dash.calc('usage_groups', {
+    inputs: ['usage'],
+    title: 'Weekly token share by company',
+    description: 'Each company group\'s share of all tokens in a week, including the "other models" row.',
+    fn: (usage) => {
+      const china = ['moonshotai', 'z-ai', 'qwen', 'minimax', 'tencent', 'xiaomi', 'stepfun', 'baidu', 'bytedance', 'bytedance-seed', 'inclusionai', 'thudm', 'alibaba'];
+      const groupOf = (p) => p === 'anthropic' ? 'Anthropic' : p === 'openai' ? 'OpenAI' : p === 'google' ? 'Google' : p === 'deepseek' ? 'DeepSeek' : china.includes(p) ? 'Other Chinese labs' : 'Everyone else';
+      const tot = new Map(), g = new Map();
+      for (const r of usage) {
+        const t = +r.tokens, k = r.category + '|' + r.week_start;
+        tot.set(k, (tot.get(k) || 0) + t);
+        const gk = k + '|' + groupOf(r.provider);
+        g.set(gk, (g.get(gk) || 0) + t);
+      }
+      const out = [];
+      for (const [gk, t] of g) {
+        const [category, week_start, group] = gk.split('|');
+        out.push({ category, week_start, group, tokens_t: +(t / 1e12).toFixed(3), share_pct: +(100 * t / tot.get(category + '|' + week_start)).toFixed(2) });
+      }
+      return out.sort((a, b) => a.week_start < b.week_start ? -1 : a.week_start > b.week_start ? 1 : 0);
+    }
+  });
+
+  dash.calc('coding_groups', {
+    inputs: ['tasks'],
+    title: 'Coding share by company, per snapshot',
+    description: 'Implementation top-10 models summed by company for each snapshot and metric.',
+    fn: (tasks) => {
+      const china = ['moonshotai', 'z-ai', 'qwen', 'minimax', 'tencent', 'xiaomi', 'stepfun', 'baidu', 'bytedance', 'bytedance-seed', 'inclusionai', 'thudm', 'alibaba'];
+      const groupOf = (p) => p === 'anthropic' ? 'Anthropic' : p === 'openai' ? 'OpenAI' : p === 'google' ? 'Google' : p === 'deepseek' ? 'DeepSeek' : china.includes(p) ? 'Other Chinese labs' : 'Everyone else';
+      const m = new Map();
+      for (const r of tasks) {
+        if (r.task !== 'Implementation') continue;
+        const k = [r.snapshot_date, r.metric, groupOf(r.provider)].join('|');
+        const o = m.get(k) || { snapshot_date: r.snapshot_date, metric: r.metric, group: groupOf(r.provider), share_pct: 0, change_pts: 0 };
+        o.share_pct += +r.share_pct; o.change_pts += +r.change_pts;
+        m.set(k, o);
+      }
+      return [...m.values()].map((o) => ({ ...o, share_pct: +o.share_pct.toFixed(1), change_pts: +o.change_pts.toFixed(1) }));
+    }
+  });
+
+  dash.calc('coding_models', {
+    inputs: ['tasks', 'prices'],
+    title: 'Coding models, latest snapshot',
+    description: 'Implementation spend and token share per model from the latest snapshot, price paid (spend share ÷ token share) and today\'s list prices.',
+    fn: (tasks, prices) => {
+      const impl = tasks.filter((r) => r.task === 'Implementation');
+      const latest = impl.filter((r) => r.metric === 'tokens').map((r) => r.snapshot_date).sort().pop();
+      const rows = impl.filter((r) => r.snapshot_date === latest);
+      const lastPriceDate = prices.map((p) => p.date).sort().pop();
+      const priceBy = new Map(prices.filter((p) => p.date === lastPriceDate).map((p) => [p.model.toLowerCase(), p]));
+      const m = new Map();
+      for (const r of rows) {
+        const o = m.get(r.model) || { model: r.model, provider: r.provider, spend_pct: null, tokens_pct: null };
+        if (r.metric === 'spend') o.spend_pct = +r.share_pct; else o.tokens_pct = +r.share_pct;
+        m.set(r.model, o);
+      }
+      return [...m.values()].map((o) => {
+        const p = priceBy.get(o.model.toLowerCase());
+        return {
+          ...o,
+          price_paid: o.spend_pct != null && o.tokens_pct ? +(o.spend_pct / o.tokens_pct).toFixed(2) : null,
+          input_per_m: p && p.input_per_m !== '' ? +p.input_per_m : null,
+          output_per_m: p && p.output_per_m !== '' ? +p.output_per_m : null,
+          snapshot_date: latest
+        };
+      }).sort((a, b) => (b.spend_pct ?? -1) - (a.spend_pct ?? -1) || (b.tokens_pct ?? 0) - (a.tokens_pct ?? 0));
+    }
+  });
+
+  dash.calc('kpis', {
+    inputs: ['coding_groups', 'coding_models', 'usage_groups'],
+    title: 'Headline figures',
+    description: 'Anthropic coding shares from the latest snapshot with both metrics, the Opus vs DeepSeek price-paid ratio, and Anthropic\'s share of all tokens in the latest full week.',
+    fn: (coding_groups, coding_models, usage_groups) => {
+      const date = coding_groups.filter((r) => r.metric === 'tokens').map((r) => r.snapshot_date).sort().pop();
+      const pick = (metric) => coding_groups.find((r) => r.snapshot_date === date && r.metric === metric && r.group === 'Anthropic') || {};
+      const opus = coding_models.find((r) => r.model === 'Claude Opus 5.5');
+      const ds = coding_models.find((r) => r.model === 'DeepSeek V4.1 Flash 1017');
+      const allRows = usage_groups.filter((r) => r.category === 'all');
+      const week = allRows.map((r) => r.week_start).sort().pop();
+      const a = allRows.find((r) => r.week_start === week && r.group === 'Anthropic');
+      return [{
+        snapshot_date: date,
+        anth_spend: pick('spend').share_pct ?? null,
+        anth_spend_chg: pick('spend').change_pts ?? null,
+        anth_tokens: pick('tokens').share_pct ?? null,
+        anth_tokens_chg: pick('tokens').change_pts ?? null,
+        opus_vs_deepseek: opus && ds && opus.price_paid && ds.price_paid ? Math.round(opus.price_paid / ds.price_paid) : null,
+        last_week: week,
+        anth_all_tokens: a ? +a.share_pct.toFixed(1) : null
+      }];
+    }
+  });
+</script>
+
+<script>
+  window.MS = {
+    groups: ['Anthropic', 'OpenAI', 'Google', 'DeepSeek', 'Other Chinese labs', 'Everyone else'],
+    cat: 'all',
+    color(g) { const i = this.groups.indexOf(g); return dash.colors[(i < 0 ? 5 : i) % dash.colors.length]; },
+    pct: (v) => v == null || v === '' ? '—' : (+v).toFixed(1),
+    signed: (v) => { if (v == null || v === '') return '—'; const n = +v; return (n > 0 ? '+' : '') + n.toFixed(1); },
+    money: (v) => v == null || v === '' ? '—' : (+v < 1 ? (+v).toFixed(3) : (+v).toFixed(2)),
+    day: (s) => { if (!s) return '—'; const d = new Date(s + 'T00:00:00Z'); return d3.utcFormat('%-d %b %Y')(d); },
+    tip(el) {
+      let t = el.querySelector(':scope > .ms-tip');
+      if (!t) { t = document.createElement('div'); t.className = 'ms-tip'; t.hidden = true; el.appendChild(t); }
+      return t;
+    },
+    showTip(el, t, ev, lines) {
+      t.replaceChildren(...lines.map(([cls, txt]) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = txt; return d; }));
+      t.hidden = false;
+      const b = el.getBoundingClientRect();
+      let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+      if (x + t.offsetWidth > b.width) x = Math.max(0, ev.clientX - b.left - t.offsetWidth - 14);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    clear(el) { el.querySelector(':scope > svg')?.remove(); el.querySelector(':scope > .ms-err')?.remove(); },
+    fail(el, d) {
+      this.clear(el);
+      if (d.status === 'error') { const p = document.createElement('p'); p.className = 'ms-err'; p.textContent = 'This chart could not load its data.'; el.prepend(p); }
+    },
+    kpi(name, field, fmt) {
+      dash.draw(name, (el) => {
+        const d = dash.data('kpis');
+        el.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][field]) : '—';
+      });
+    }
+  };
+
+  document.querySelectorAll('.ms-sw[data-group]').forEach((s) => { s.style.background = MS.color(s.dataset.group); });
+  document.querySelectorAll('.ms-sw[data-sw]').forEach((s) => { s.style.background = 'var(--color-fg)'; });
+  document.querySelectorAll('#cat-select').forEach((sel) => {
+    sel.addEventListener('change', () => { MS.cat = sel.value; dash.draw('trend'); });
+  });
+
+  MS.kpi('t-date', 'snapshot_date', MS.day);
+  MS.kpi('t-aspend', 'anth_spend', MS.pct);
+  MS.kpi('t-atok', 'anth_tokens', MS.pct);
+  MS.kpi('t-prem', 'opus_vs_deepseek', (v) => v == null ? '—' : String(v));
+  MS.kpi('t-week', 'last_week', MS.day);
+  MS.kpi('t-all', 'anth_all_tokens', MS.pct);
+  MS.kpi('k-aspend', 'anth_spend', MS.pct);
+  MS.kpi('k-aspend-c', 'anth_spend_chg', MS.signed);
+  MS.kpi('k-atok', 'anth_tokens', MS.pct);
+  MS.kpi('k-atok-c', 'anth_tokens_chg', MS.signed);
+  MS.kpi('k-prem', 'opus_vs_deepseek', (v) => v == null ? '—' : String(v));
+  MS.kpi('k-all', 'anth_all_tokens', MS.pct);
+  MS.kpi('k-all-w', 'last_week', MS.day);
+</script>
+
+<script>
+  // Money vs work: paired horizontal bars per company group
+  dash.draw('mvw', (el) => {
+    const d = dash.data('coding_groups');
+    if (d.status !== 'ok') return MS.fail(el, d);
+    MS.clear(el);
+    const date = d.data.filter((r) => r.metric === 'tokens').map((r) => r.snapshot_date).sort().pop();
+    const rows = MS.groups.map((g) => {
+      const s = d.data.find((r) => r.snapshot_date === date && r.metric === 'spend' && r.group === g);
+      const t = d.data.find((r) => r.snapshot_date === date && r.metric === 'tokens' && r.group === g);
+      return { group: g, spend: s ? s.share_pct : 0, tokens: t ? t.share_pct : 0 };
+    }).filter((r) => r.spend || r.tokens);
+    const W = Math.max(280, el.clientWidth), rowH = 54, H = rows.length * rowH;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.spend, r.tokens)) * 1.08 || 1]).range([0, W - 70]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Paired bars comparing each company\'s share of coding spend with its share of coding tokens.');
+    const tip = MS.tip(el);
+    const g = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * rowH})`);
+    g.append('text').attr('y', 12).text((r) => r.group);
+    g.append('rect').attr('y', 18).attr('height', 13).attr('rx', 2).attr('width', (r) => Math.max(1, x(r.spend))).style('fill', (r) => MS.color(r.group));
+    g.append('rect').attr('y', 34).attr('height', 13).attr('rx', 2).attr('width', (r) => Math.max(1, x(r.tokens))).style('fill', (r) => MS.color(r.group)).style('opacity', 0.45);
+    g.append('text').attr('class', 'muted').attr('x', (r) => x(r.spend) + 6).attr('y', 29).text((r) => MS.pct(r.spend) + '% of spend');
+    g.append('text').attr('class', 'muted').attr('x', (r) => x(r.tokens) + 6).attr('y', 45).text((r) => MS.pct(r.tokens) + '% of tokens');
+    g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => MS.showTip(el, tip, ev, [[null, r.group], [null, `${MS.pct(r.spend)}% of spend · ${MS.pct(r.tokens)}% of tokens`], ['t', 'Implementation, ' + MS.day(date)]]))
+      .on('pointerleave', () => { tip.hidden = true; });
+    el.prepend(svg.node());
+  });
+
+  // Coding models table
+  dash.draw('models-table', (tb) => {
+    const d = dash.data('coding_models');
+    tb.replaceChildren();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.className = 'ms-err'; td.textContent = 'This table could not load its data.'; }
+      return;
+    }
+    for (const r of d.data) {
+      const tr = tb.insertRow();
+      const c0 = tr.insertCell();
+      const sw = document.createElement('i'); sw.className = 'grp'; sw.style.background = MS.color(({ anthropic: 'Anthropic', openai: 'OpenAI', google: 'Google', deepseek: 'DeepSeek' })[r.provider] || (['moonshotai', 'z-ai', 'qwen', 'minimax', 'tencent', 'xiaomi', 'stepfun', 'baidu', 'bytedance', 'inclusionai'].includes(r.provider) ? 'Other Chinese labs' : 'Everyone else'));
+      c0.append(sw, document.createTextNode(r.model));
+      tr.insertCell().textContent = MS.pct(r.spend_pct);
+      tr.insertCell().textContent = MS.pct(r.tokens_pct);
+      tr.insertCell().textContent = r.price_paid == null ? '—' : r.price_paid.toFixed(2) + '×';
+      tr.insertCell().textContent = r.input_per_m == null ? '—' : '$' + MS.money(r.input_per_m);
+      tr.insertCell().textContent = r.output_per_m == null ? '—' : '$' + MS.money(r.output_per_m);
+    }
+  });
+
+  // Shared line chart
+  function msLines(el, series, opts) {
+    MS.clear(el);
+    const W = Math.max(280, el.clientWidth), H = opts.height || 260;
+    const m = { t: 10, r: 12, b: 26, l: 40 };
+    const all = series.flatMap((s) => s.values);
+    const x = d3.scaleUtc().domain(d3.extent(all, (v) => v.date)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, (d3.max(all, (v) => v.v) || 1) * 1.08]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', opts.aria);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(opts.xTicks || Math.max(2, Math.floor(W / 110))).tickFormat(opts.xFormat || d3.utcFormat('%b %y')));
+    const line = d3.line().x((v) => x(v.date)).y((v) => y(v.v));
+    for (const s of series) {
+      svg.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', MS.color(s.group)).style('stroke-width', 2);
+      if (opts.dots) svg.append('g').selectAll('circle').data(s.values).join('circle')
+        .attr('cx', (v) => x(v.date)).attr('cy', (v) => y(v.v)).attr('r', 3.5).style('fill', MS.color(s.group));
+      const last = s.values[s.values.length - 1];
+      if (last) svg.append('circle').attr('cx', x(last.date)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', MS.color(s.group));
+    }
+    const dates = [...new Set(all.map((v) => +v.date))].sort((a, b) => a - b).map((n) => new Date(n));
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+    const tip = MS.tip(el);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const t = x.invert(px);
+        const i = d3.bisector((d) => d).center(dates, t);
+        const dt = dates[i];
+        guide.attr('x1', x(dt)).attr('x2', x(dt)).style('display', null);
+        const lines = series.map((s) => { const v = s.values.find((q) => +q.date === +dt); return v ? [s.group, v.v] : null; })
+          .filter(Boolean).sort((a, b) => b[1] - a[1]).map(([g, v]) => [null, `${g}: ${MS.pct(v)}%`]);
+        MS.showTip(el, tip, ev, [['t', opts.tipTitle(dt)], ...lines]);
+      })
+      .on('pointerleave', () => { tip.hidden = true; guide.style('display', 'none'); });
+    el.prepend(svg.node());
+  }
+
+  dash.draw('trend', (el) => {
+    const d = dash.data('usage_groups');
+    if (d.status !== 'ok') return MS.fail(el, d);
+    const rows = d.data.filter((r) => r.category === MS.cat);
+    const series = MS.groups.map((g) => ({ group: g, values: rows.filter((r) => r.group === g).map((r) => ({ date: new Date(r.week_start + 'T00:00:00Z'), v: +r.share_pct })) }))
+      .filter((s) => s.values.length);
+    msLines(el, series, {
+      height: 280,
+      aria: 'Line chart of weekly share of OpenRouter tokens by company since January 2025.',
+      tipTitle: (dt) => 'Week of ' + d3.utcFormat('%-d %b %Y')(dt)
+    });
+  });
+
+  dash.draw('snaps', (el) => {
+    const d = dash.data('coding_groups');
+    if (d.status !== 'ok') return MS.fail(el, d);
+    const rows = d.data.filter((r) => r.metric === 'spend');
+    const series = MS.groups.map((g) => ({ group: g, values: rows.filter((r) => r.group === g).map((r) => ({ date: new Date(r.snapshot_date + 'T00:00:00Z'), v: +r.share_pct })).sort((a, b) => a.date - b.date) }))
+      .filter((s) => s.values.length);
+    const n = new Set(rows.map((r) => r.snapshot_date)).size;
+    msLines(el, series, {
+      height: 220, dots: true, xTicks: Math.min(n, 6), xFormat: d3.utcFormat('%-d %b'),
+      aria: 'Line chart of each company\'s share of coding spend at each snapshot.',
+      tipTitle: (dt) => 'Snapshot ' + d3.utcFormat('%-d %b %Y')(dt)
+    });
+  });
+</script>

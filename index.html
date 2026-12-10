@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Model Spend Tracker</title>
+<meta name="description" content="Who gets the money and who does the work among AI models on OpenRouter: weekly token share, coding spend vs tokens, and price per token.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400&display=swap">
+<style>
+  /* Layout: one reading column; summary tiles, then charts top to bottom, each under a heading that says what it shows. */
+  :root {
+    --bg: #f7f8f6; --panel: #ffffff; --fg: #17201b; --muted: #5b6660; --line: #dde2de; --grid: #e9ece9; --axis: #b9c1bc;
+    --accent: #1f6f50; --bad: #b4372d;
+    --g-anthropic: #c96a3d; --g-openai: #3f6fb5; --g-google: #2f9a68; --g-deepseek: #6b56b8; --g-china: #c4a131; --g-else: #8a948f;
+    --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --font-display: "IBM Plex Serif", Georgia, serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111613; --panel: #18201c; --fg: #e6ebe8; --muted: #9aa5a0; --line: #2a342f; --grid: #222b26; --axis: #45514b;
+      --accent: #5cc398; --bad: #ef7b70;
+      --g-anthropic: #e28a5c; --g-openai: #79a3e6; --g-google: #5cc398; --g-deepseek: #a493ea; --g-china: #dcc160; --g-else: #8d9893;
+      color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+  h1 { font: 400 clamp(30px, 4.4vw, 44px)/1.1 var(--font-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0; text-wrap: balance; }
+  .eyebrow { font: 500 12px var(--font-num); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .lede { max-width: 68ch; font-size: 17px; margin: 14px 0 0; }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; max-width: 72ch; }
+  .scope { margin-top: 14px; border-left: 2px solid var(--line); padding-left: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+  .tile .lbl { font-size: 13px; color: var(--muted); }
+  .tile .val { font: 500 30px/1.15 var(--font-num); font-variant-numeric: tabular-nums; }
+  .tile .chg { font-size: 12px; color: var(--muted); }
+  section { display: grid; gap: 10px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .chart { position: relative; min-height: 160px; min-width: 0; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { font: 12px var(--font); fill: var(--fg); }
+  .chart text.muted, .chart .axis text { fill: var(--muted); font-family: var(--font-num); font-size: 11px; }
+  .chart .axis path, .chart .axis line { stroke: var(--axis); }
+  .chart .grid line { stroke: var(--grid); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .12); border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.5; white-space: nowrap; z-index: 2; }
+  .tip .t { color: var(--muted); }
+  select { font: 13px var(--font); color: var(--fg); background-color: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 500; }
+  th:first-child, td:first-child { text-align: left; font-family: var(--font); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .grp { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; }
+  .err { color: var(--bad); font-size: 13px; }
+  details { font-size: 13px; color: var(--muted); }
+  details ul { margin: 8px 0 0; padding-left: 1.2em; max-width: 76ch; }
+  details li { margin-bottom: 4px; }
+  summary { cursor: pointer; color: var(--fg); }
+  footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">OpenRouter market data · updated weekly</p>
+    <h1>AI Model Spend Tracker</h1>
+    <p class="lede" id="lede">Loading the latest numbers…</p>
+    <p class="sub scope">Who this covers: developers, startups and apps that route AI calls through OpenRouter. Large companies that buy directly from Anthropic, OpenAI or Google, and people on monthly plans such as Claude Code or ChatGPT, are mostly not in this data.</p>
+  </header>
+
+  <div class="tiles" id="tiles" aria-label="Headline figures">
+    <div class="tile"><span class="lbl">Anthropic share of coding spend</span><span class="val" id="k-aspend">—</span><span class="chg" id="k-aspend-c">&nbsp;</span></div>
+    <div class="tile"><span class="lbl">Anthropic share of coding tokens (top 10 only, so a minimum)</span><span class="val" id="k-atok">—</span><span class="chg" id="k-atok-c">&nbsp;</span></div>
+    <div class="tile"><span class="lbl">Price paid per token, Opus 5.5 vs DeepSeek V4.1 Flash 1017</span><span class="val" id="k-prem">—</span><span class="chg">Coding only. Share of spend ÷ share of tokens.</span></div>
+    <div class="tile"><span class="lbl">Anthropic share of all OpenRouter tokens</span><span class="val" id="k-all">—</span><span class="chg" id="k-all-w">&nbsp;</span></div>
+  </div>
+
+  <section id="money-vs-work">
+    <h2>Coding: who gets the money vs who does the work</h2>
+    <p class="sub">OpenRouter's Implementation task, latest snapshot. Top-10 models summed by company, so the totals don't reach 100%.</p>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background: var(--fg)"></i>Share of spend</span>
+      <span><i class="sw" style="background: var(--fg); opacity: .4"></i>Share of tokens</span>
+    </div>
+    <div class="chart" id="mvw"></div>
+  </section>
+
+  <section id="coding-models">
+    <h2>Coding models: share of spend, share of tokens and price</h2>
+    <p class="sub">"Price paid" is share of spend ÷ share of tokens: 1.0× is the average price per token in this task. A dash means the model isn't in that top 10. List prices are per million tokens on OpenRouter.</p>
+    <div class="tablewrap">
+      <table aria-label="Coding models">
+        <thead><tr><th>Model</th><th>Spend %</th><th>Tokens %</th><th>Price paid</th><th>List input $/M</th><th>List output $/M</th></tr></thead>
+        <tbody id="models-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="usage-trend">
+    <div class="row">
+      <h2>Share of tokens by company, weekly since January 2025</h2>
+      <select id="cat-select" aria-label="Usage category">
+        <option value="all">All usage</option>
+        <option value="programming">Programming only</option>
+      </select>
+    </div>
+    <p class="sub">Tokens processed each week by OpenRouter's top 50 models plus all others. Chinese labs other than DeepSeek are grouped together.</p>
+    <div class="legend" id="group-legend" aria-hidden="true"></div>
+    <div class="chart" id="trend" style="min-height: 300px"></div>
+  </section>
+
+  <section id="coding-snapshots">
+    <h2>Coding spend share by company, per snapshot</h2>
+    <p class="sub">OpenRouter publishes no feed or history for its task chart, so each point is a copy taken from the website. Points build up as snapshots are added.</p>
+    <div class="chart" id="snaps" style="min-height: 230px"></div>
+  </section>
+
+  <details id="notes">
+    <summary>About these numbers</summary>
+    <ul>
+      <li>Usage history and list prices come from OpenRouter's official Datasets API and Models API, refreshed every Monday by a GitHub Action.</li>
+      <li>Task spend and token shares are copied from the "Top models by task" chart on <a href="https://openrouter.ai/rankings#task-spend">openrouter.ai/rankings</a>. The 30 Nov 2026 snapshot comes from a screenshot shared on LinkedIn. OpenRouter estimates tasks with a classifier on a sample of prompts and doesn't state the comparison window.</li>
+      <li>"Price paid" uses real spending, so it reflects caching discounts and the mix of input and output tokens. It works only for models in both top-10 lists.</li>
+      <li>List prices on OpenRouter change often. Each update saves that day's prices, so a price history builds up.</li>
+      <li>Weeks run Monday to Sunday. The current, incomplete week is left out.</li>
+      <li>Chinese labs other than DeepSeek: Moonshot (Kimi), Z.ai (GLM), Qwen, MiniMax, Tencent, Xiaomi, StepFun, Baidu, ByteDance, inclusionAI.</li>
+    </ul>
+  </details>
+
+  <footer>
+    <span id="asof">Source: OpenRouter (openrouter.ai/rankings).</span>
+    <span>Data licensed CC BY 4.0 by OpenRouter. Code and charts: <a href="https://github.com/nikharkesari/ai-spend-tracker">github.com/nikharkesari/ai-spend-tracker</a>.</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(() => {
+  const GROUPS = ['Anthropic', 'OpenAI', 'Google', 'DeepSeek', 'Other Chinese labs', 'Everyone else'];
+  const GROUP_VAR = { 'Anthropic': '--g-anthropic', 'OpenAI': '--g-openai', 'Google': '--g-google', 'DeepSeek': '--g-deepseek', 'Other Chinese labs': '--g-china', 'Everyone else': '--g-else' };
+  const CHINA = ['moonshotai', 'z-ai', 'qwen', 'minimax', 'tencent', 'xiaomi', 'stepfun', 'baidu', 'bytedance', 'bytedance-seed', 'inclusionai', 'thudm', 'alibaba'];
+  const groupOf = (p) => p === 'anthropic' ? 'Anthropic' : p === 'openai' ? 'OpenAI' : p === 'google' ? 'Google' : p === 'deepseek' ? 'DeepSeek' : CHINA.includes(p) ? 'Other Chinese labs' : 'Everyone else';
+  const color = (g) => `var(${GROUP_VAR[g] || '--g-else'})`;
+  const pct = (v) => v == null ? '—' : (+v).toFixed(1);
+  const signed = (v) => v == null ? '—' : ((+v > 0 ? '+' : '') + (+v).toFixed(1));
+  const money = (v) => v == null ? '—' : '$' + (+v < 1 ? (+v).toFixed(3) : (+v).toFixed(2));
+  const day = (s) => s ? d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')) : '—';
+  const $ = (id) => document.getElementById(id);
+  const setText = (id, t) => { const el = $(id); if (el) el.textContent = t; };
+
+  // ---------- calculations ----------
+  function usageGroups(usage) {
+    const tot = new Map(), g = new Map();
+    for (const r of usage) {
+      const t = +r.tokens, k = r.category + '|' + r.week_start;
+      tot.set(k, (tot.get(k) || 0) + t);
+      const gk = k + '|' + groupOf(r.provider);
+      g.set(gk, (g.get(gk) || 0) + t);
+    }
+    return [...g].map(([gk, t]) => {
+      const [category, week_start, group] = gk.split('|');
+      return { category, week_start, group, share_pct: 100 * t / tot.get(category + '|' + week_start) };
+    });
+  }
+  function codingGroups(tasks) {
+    const m = new Map();
+    for (const r of tasks) {
+      if (r.task !== 'Implementation') continue;
+      const grp = groupOf(r.provider), k = [r.snapshot_date, r.metric, grp].join('|');
+      const o = m.get(k) || { snapshot_date: r.snapshot_date, metric: r.metric, group: grp, share_pct: 0, change_pts: 0 };
+      o.share_pct += +r.share_pct; o.change_pts += +r.change_pts;
+      m.set(k, o);
+    }
+    return [...m.values()];
+  }
+  function codingModels(tasks, prices) {
+    const impl = tasks.filter((r) => r.task === 'Implementation');
+    const latest = impl.filter((r) => r.metric === 'tokens').map((r) => r.snapshot_date).sort().pop();
+    const lastPrice = prices.map((p) => p.date).sort().pop();
+    const priceBy = new Map(prices.filter((p) => p.date === lastPrice).map((p) => [p.model.toLowerCase(), p]));
+    const m = new Map();
+    for (const r of impl.filter((r) => r.snapshot_date === latest)) {
+      const o = m.get(r.model) || { model: r.model, provider: r.provider, spend: null, tokens: null };
+      o[r.metric === 'spend' ? 'spend' : 'tokens'] = +r.share_pct;
+      m.set(r.model, o);
+    }
+    return { latest, rows: [...m.values()].map((o) => {
+      const p = priceBy.get(o.model.toLowerCase());
+      return { ...o, paid: o.spend != null && o.tokens ? o.spend / o.tokens : null,
+        input: p && p.input_per_m !== '' ? +p.input_per_m : null, output: p && p.output_per_m !== '' ? +p.output_per_m : null };
+    }).sort((a, b) => (b.spend ?? -1) - (a.spend ?? -1) || (b.tokens ?? 0) - (a.tokens ?? 0)) };
+  }
+
+  // ---------- tooltip helpers ----------
+  function tipFor(el) {
+    let t = el.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+    return t;
+  }
+  function showTip(el, t, ev, lines) {
+    t.replaceChildren(...lines.map(([cls, txt]) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = txt; return d; }));
+    t.hidden = false;
+    const b = el.getBoundingClientRect();
+    let x = ev.clientX - b.left + 14; const y = ev.clientY - b.top + 14;
+    if (x + t.offsetWidth > b.width) x = Math.max(0, ev.clientX - b.left - t.offsetWidth - 14);
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+  }
+
+  // ---------- charts ----------
+  function drawMvw(el, cg) {
+    el.querySelector('svg')?.remove();
+    const date = cg.filter((r) => r.metric === 'tokens').map((r) => r.snapshot_date).sort().pop();
+    const rows = GROUPS.map((g) => {
+      const s = cg.find((r) => r.snapshot_date === date && r.metric === 'spend' && r.group === g);
+      const t = cg.find((r) => r.snapshot_date === date && r.metric === 'tokens' && r.group === g);
+      return { group: g, spend: s ? s.share_pct : 0, tokens: t ? t.share_pct : 0 };
+    }).filter((r) => r.spend || r.tokens);
+    const W = Math.max(280, el.clientWidth), rowH = 56, H = rows.length * rowH;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.spend, r.tokens)) * 1.1 || 1]).range([0, W - 96]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Paired bars comparing each company\'s share of coding spend with its share of coding tokens.');
+    const tip = tipFor(el);
+    const g = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * rowH})`);
+    g.append('text').attr('y', 12).text((r) => r.group);
+    g.append('rect').attr('y', 18).attr('height', 13).attr('rx', 2).attr('width', (r) => Math.max(1, x(r.spend))).style('fill', (r) => color(r.group));
+    g.append('rect').attr('y', 35).attr('height', 13).attr('rx', 2).attr('width', (r) => Math.max(1, x(r.tokens))).style('fill', (r) => color(r.group)).style('opacity', 0.4);
+    g.append('text').attr('class', 'muted').attr('x', (r) => x(r.spend) + 6).attr('y', 29).text((r) => pct(r.spend) + '% of spend');
+    g.append('text').attr('class', 'muted').attr('x', (r) => x(r.tokens) + 6).attr('y', 46).text((r) => pct(r.tokens) + '% of tokens');
+    g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => showTip(el, tip, ev, [[null, r.group], [null, `${pct(r.spend)}% of spend · ${pct(r.tokens)}% of tokens`], ['t', 'Implementation, ' + day(date)]]))
+      .on('pointerleave', () => { tip.hidden = true; });
+    el.prepend(svg.node());
+  }
+
+  function drawTable(tb, cm) {
+    tb.replaceChildren();
+    for (const r of cm.rows) {
+      const tr = tb.insertRow();
+      const c0 = tr.insertCell();
+      const sw = document.createElement('i'); sw.className = 'grp'; sw.style.background = color(groupOf(r.provider));
+      c0.append(sw, document.createTextNode(r.model));
+      tr.insertCell().textContent = pct(r.spend);
+      tr.insertCell().textContent = pct(r.tokens);
+      tr.insertCell().textContent = r.paid == null ? '—' : r.paid.toFixed(2) + '×';
+      tr.insertCell().textContent = money(r.input);
+      tr.insertCell().textContent = money(r.output);
+    }
+  }
+
+  function drawLines(el, series, opts) {
+    el.querySelector('svg')?.remove();
+    const W = Math.max(280, el.clientWidth), H = opts.height;
+    const m = { t: 10, r: 14, b: 26, l: 44 };
+    const all = series.flatMap((s) => s.values);
+    const x = d3.scaleUtc().domain(d3.extent(all, (v) => v.date)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, (d3.max(all, (v) => v.v) || 1) * 1.08]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', opts.aria);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call((opts.tickDates ? d3.axisBottom(x).tickValues(opts.tickDates) : d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110)))).tickFormat(opts.xFormat || d3.utcFormat('%b %y')));
+    const line = d3.line().x((v) => x(v.date)).y((v) => y(v.v));
+    for (const s of series) {
+      svg.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', color(s.group)).style('stroke-width', 2);
+      const pts = opts.dots ? s.values : s.values.slice(-1);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (v) => x(v.date)).attr('cy', (v) => y(v.v)).attr('r', 3.5).style('fill', color(s.group));
+    }
+    const dates = [...new Set(all.map((v) => +v.date))].sort((a, b) => a - b).map((n) => new Date(n));
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--axis)').style('display', 'none');
+    const tip = tipFor(el);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const dt = dates[d3.bisector((d) => d).center(dates, x.invert(d3.pointer(ev)[0]))];
+        guide.attr('x1', x(dt)).attr('x2', x(dt)).style('display', null);
+        const lines = series.map((s) => { const v = s.values.find((q) => +q.date === +dt); return v ? [s.group, v.v] : null; })
+          .filter(Boolean).sort((a, b) => b[1] - a[1]).map(([g, v]) => [null, `${g}: ${pct(v)}%`]);
+        showTip(el, tip, ev, [['t', opts.tipTitle(dt)], ...lines]);
+      })
+      .on('pointerleave', () => { tip.hidden = true; guide.style('display', 'none'); });
+    el.prepend(svg.node());
+  }
+
+  // ---------- load and render ----------
+  const legend = $('group-legend');
+  legend.replaceChildren(...GROUPS.map((g) => { const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = color(g); s.append(i, g); return s; }));
+
+  Promise.all([
+    d3.csv('data/usage_weekly.csv'), d3.csv('data/prices_history.csv'), d3.csv('data/task_snapshots.csv'),
+    d3.json('data/fetch_meta.json').catch(() => ({}))
+  ]).then(([usage, prices, tasks, meta]) => {
+    const ug = usageGroups(usage), cg = codingGroups(tasks), cm = codingModels(tasks, prices);
+    let cat = 'all';
+
+    // headline numbers
+    const date = cm.latest;
+    const pick = (metric) => cg.find((r) => r.snapshot_date === date && r.metric === metric && r.group === 'Anthropic') || {};
+    const opus = cm.rows.find((r) => r.model === 'Claude Opus 5.5'), ds = cm.rows.find((r) => r.model === 'DeepSeek V4.1 Flash 1017');
+    const prem = opus && ds && opus.paid && ds.paid ? Math.round(opus.paid / ds.paid) : null;
+    const week = ug.filter((r) => r.category === 'all').map((r) => r.week_start).sort().pop();
+    const a = ug.find((r) => r.category === 'all' && r.week_start === week && r.group === 'Anthropic');
+    setText('k-aspend', pct(pick('spend').share_pct) + '%');
+    setText('k-aspend-c', signed(pick('spend').change_pts) + ' pts vs OpenRouter\'s previous window');
+    setText('k-atok', pct(pick('tokens').share_pct) + '%');
+    setText('k-atok-c', signed(pick('tokens').change_pts) + ' pts vs previous window');
+    setText('k-prem', prem == null ? '—' : prem + '×');
+    setText('k-all', a ? pct(a.share_pct) + '%' : '—');
+    setText('k-all-w', 'Week of ' + day(week) + ', all tasks');
+    const lede = $('lede');
+    lede.replaceChildren();
+    const b = (t) => { const s = document.createElement('span'); s.className = 'num'; s.textContent = t; return s; };
+    lede.append('In coding (OpenRouter\'s Implementation task, snapshot of ', b(day(date)), '), Anthropic models take ', b(pct(pick('spend').share_pct) + '%'),
+      ' of the money, while the token top 10 shows them handling just ', b(pct(pick('tokens').share_pct) + '%'), ' of the work. A Claude Opus 5.5 token costs about ',
+      b(prem == null ? '—' : prem + '×'), ' a DeepSeek V4.1 Flash 1017 token. Across all OpenRouter usage in the week of ', b(day(week)),
+      ', Anthropic handled ', b(a ? pct(a.share_pct) + '%' : '—'), ' of tokens.');
+    if (meta.usage_as_of) setText('asof', `Source: OpenRouter (openrouter.ai/rankings), as of ${day(meta.usage_as_of.slice(0, 10))}. Prices and usage fetched ${day((meta.fetched_at || '').slice(0, 10))}.`);
+
+    const trendSeries = () => {
+      const rows = ug.filter((r) => r.category === cat);
+      return GROUPS.map((g) => ({ group: g, values: rows.filter((r) => r.group === g).map((r) => ({ date: new Date(r.week_start + 'T00:00:00Z'), v: r.share_pct })).sort((p, q) => p.date - q.date) })).filter((s) => s.values.length);
+    };
+    const snapRows = cg.filter((r) => r.metric === 'spend');
+    const snapSeries = GROUPS.map((g) => ({ group: g, values: snapRows.filter((r) => r.group === g).map((r) => ({ date: new Date(r.snapshot_date + 'T00:00:00Z'), v: r.share_pct })).sort((p, q) => p.date - q.date) })).filter((s) => s.values.length);
+    const snapDates = [...new Set(snapRows.map((r) => r.snapshot_date))].sort().map((s) => new Date(s + 'T00:00:00Z'));
+    const tickDates = snapDates.length <= 8 ? snapDates : snapDates.filter((d, i) => i % Math.ceil(snapDates.length / 8) === 0);
+
+    const render = () => {
+      drawMvw($('mvw'), cg);
+      drawTable($('models-table'), cm);
+      drawLines($('trend'), trendSeries(), { height: 300, aria: 'Line chart of weekly share of OpenRouter tokens by company since January 2025.', tipTitle: (dt) => 'Week of ' + d3.utcFormat('%-d %b %Y')(dt) });
+      drawLines($('snaps'), snapSeries, { height: 230, dots: true, tickDates, xFormat: d3.utcFormat('%-d %b'), aria: 'Line chart of each company\'s share of coding spend at each snapshot.', tipTitle: (dt) => 'Snapshot ' + d3.utcFormat('%-d %b %Y')(dt) });
+    };
+    render();
+    $('cat-select').addEventListener('change', (e) => { cat = e.target.value; drawLines($('trend'), trendSeries(), { height: 300, aria: 'Line chart of weekly share of OpenRouter tokens by company since January 2025.', tipTitle: (dt) => 'Week of ' + d3.utcFormat('%-d %b %Y')(dt) }); });
+    let w = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; render(); } });
+  }).catch((e) => {
+    $('lede').textContent = 'The data files could not be loaded. ' + (e && e.message ? e.message : '');
+    $('lede').className = 'lede err';
+  });
+})();
+</script>
+</body>
+</html>
