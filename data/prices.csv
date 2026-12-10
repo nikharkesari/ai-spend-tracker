@@ -33,8 +33,8 @@ deepseek/deepseek-v3.2-exp,DeepSeek V3.2 Exp,deepseek,0.27,0.41,
 deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,0.09,0.18,0.018
 deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,0.06,0.18,0.015
 deepseek/deepseek-v4-flash-vision-exp-20260821,DeepSeek V4 Flash Vision Exp,deepseek,0.2156,0.6468,0.0069
-deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,0.8485,1.5358,0.2
-deepseek/deepseek-v4-pro-20260813,DeepSeek V4 Pro 0813,deepseek,0.139,4.4,0.14
+deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,0.8282,1.5358,0.2
+deepseek/deepseek-v4-pro-20260813,DeepSeek V4 Pro 0813,deepseek,0.1247,4.4,0.12
 deepseek/deepseek-v4.1-flash-20260910,DeepSeek V4.1 Flash,deepseek,0.12,0.48,0.0024
 deepseek/deepseek-v4.1-flash-20261017,DeepSeek V4.1 Flash 1017,deepseek,0.045,0.25,0.0025
 deepseek/deepseek-r1-0528,R1 0528,deepseek,0.5,2.15,0.35
@@ -161,7 +161,7 @@ qwen/qwen3.5-35b-a3b-20260224,Qwen3.5-35B-A3B,qwen,0.14,1.0,0.05
 qwen/qwen3.5-9b-20260310,Qwen3.5-9B,qwen,0.085,0.125,0.0765
 qwen/qwen3.5-flash-20260224,Qwen3.5-Flash,qwen,0.065,0.26,
 qwen/qwen3.6-27b-20260422,Qwen3.6 27B,qwen,0.249,2.43,0.0946
-qwen/qwen3.6-35b-a3b-20260415,Qwen3.6 35B A3B,qwen,0.12,0.9,0.108
+qwen/qwen3.6-35b-a3b-20260415,Qwen3.6 35B A3B,qwen,0.116,0.869,0.104
 qwen/qwen3.6-plus-04-02,Qwen3.6 Plus,qwen,0.325,1.95,
 qwen/qwen3.7-flash-20260727,Qwen3.7 Flash,qwen,0.03,0.13,0.006
 qwen/qwen3.7-max-20260520,Qwen3.7 Max,qwen,1.475,4.425,0.295
