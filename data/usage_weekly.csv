@@ -4082,7 +4082,7 @@ all,2026-07-13,cohere/north-mini-code-20260617:free,north-mini-code-20260617:fre
 all,2026-07-20,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,10463362117544
 all,2026-07-20,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,6370682795644
 all,2026-07-20,other,All other models,other,4782175234782
-all,2026-07-20,tencent/hy3-20260706,Hy3,tencent,3944653512792
+all,2026-07-20,tencent/hy3-20260706,hy3-20260706,tencent,3944653512792
 all,2026-07-20,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,3287642816286
 all,2026-07-20,deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,3171917263266
 all,2026-07-20,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,2339405617885
@@ -4132,7 +4132,7 @@ all,2026-07-20,openai/gpt-5.4-nano-20260317,GPT-5.4 Nano,openai,179996650697
 all,2026-07-20,anthropic/claude-opus-5-20260723,Claude Opus 5,anthropic,160008633478
 all,2026-07-27,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,7220350124001
 all,2026-07-27,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,6304949281665
-all,2026-07-27,tencent/hy3-20260706,Hy3,tencent,4824580734626
+all,2026-07-27,tencent/hy3-20260706,hy3-20260706,tencent,4824580734626
 all,2026-07-27,other,All other models,other,4522716346993
 all,2026-07-27,deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,3278258267278
 all,2026-07-27,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,2890093349264
@@ -4182,7 +4182,7 @@ all,2026-07-27,openai/gpt-5.4-nano-20260317,GPT-5.4 Nano,openai,169518136136
 all,2026-07-27,qwen/qwen3-embedding-8b,qwen3-embedding-8b,qwen,167394879227
 all,2026-07-27,minimax/minimax-m2.7-20260318,MiniMax M2.7,minimax,164445804946
 all,2026-08-03,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,8826076422544
-all,2026-08-03,tencent/hy3-20260706,Hy3,tencent,8050128586848
+all,2026-08-03,tencent/hy3-20260706,hy3-20260706,tencent,8050128586848
 all,2026-08-03,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,5880433122513
 all,2026-08-03,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,5392889601768
 all,2026-08-03,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,4434794606781
@@ -4233,7 +4233,7 @@ all,2026-08-03,openai/gpt-5.4-20260305,GPT-5.4,openai,154235094862
 all,2026-08-03,openai/gpt-oss-20b,gpt-oss-20b,openai,151146969399
 all,2026-08-03,anthropic/claude-4.6-opus-20260205,Claude Opus 4.6,anthropic,148641343534
 all,2026-08-10,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,11180297061770
-all,2026-08-10,tencent/hy3-20260706,Hy3,tencent,9953312056288
+all,2026-08-10,tencent/hy3-20260706,hy3-20260706,tencent,9953312056288
 all,2026-08-10,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,5311298774780
 all,2026-08-10,other,All other models,other,5211590480571
 all,2026-08-10,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,4830210441044
@@ -4286,7 +4286,7 @@ all,2026-08-10,google/gemini-3.5-flash-20260519,Gemini 3.5 Flash,google,17239228
 all,2026-08-17,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,11575903419310
 all,2026-08-17,stealth/ox-alpha,ox-alpha,stealth,11568381011704
 all,2026-08-17,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,9939125656206
-all,2026-08-17,tencent/hy3-20260706,Hy3,tencent,8206166005262
+all,2026-08-17,tencent/hy3-20260706,hy3-20260706,tencent,8206166005262
 all,2026-08-17,other,All other models,other,5560807710738
 all,2026-08-17,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,5458793250920
 all,2026-08-17,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,4909362392538
@@ -4338,7 +4338,7 @@ all,2026-08-24,stealth/ox-alpha,ox-alpha,stealth,15680990601876
 all,2026-08-24,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,12306317505933
 all,2026-08-24,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,9136732539589
 all,2026-08-24,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,7791983372133
-all,2026-08-24,tencent/hy3-20260706,Hy3,tencent,6656447538448
+all,2026-08-24,tencent/hy3-20260706,hy3-20260706,tencent,6656447538448
 all,2026-08-24,other,All other models,other,6474440787945
 all,2026-08-24,z-ai/glm-5.3-flash-20260826,GLM 5.3 Flash,z-ai,6158210203791
 all,2026-08-24,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,5326068933306
@@ -4392,7 +4392,7 @@ all,2026-08-31,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepse
 all,2026-08-31,other,All other models,other,7360384898197
 all,2026-08-31,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,5187916825483
 all,2026-08-31,minimax/minimax-m3-20260531:free,minimax-m3-20260531:free,minimax,5016395567383
-all,2026-08-31,tencent/hy3-20260706,Hy3,tencent,3992205549751
+all,2026-08-31,tencent/hy3-20260706,hy3-20260706,tencent,3992205549751
 all,2026-08-31,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,3635736020240
 all,2026-08-31,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,3023483716071
 all,2026-08-31,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,2351616645093
@@ -4444,7 +4444,7 @@ all,2026-09-07,other,All other models,other,8456061250533
 all,2026-09-07,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,7771681918558
 all,2026-09-07,deepseek/deepseek-v4.1-flash-20260910,DeepSeek V4.1 Flash,deepseek,4937738614053
 all,2026-09-07,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,4357735509201
-all,2026-09-07,tencent/hy3-20260706,Hy3,tencent,3797478551822
+all,2026-09-07,tencent/hy3-20260706,hy3-20260706,tencent,3797478551822
 all,2026-09-07,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,3560545223417
 all,2026-09-07,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,2555597937931
 all,2026-09-07,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,2520314453558
@@ -4494,7 +4494,7 @@ all,2026-09-14,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,9719171027551
 all,2026-09-14,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,9440513550264
 all,2026-09-14,other,All other models,other,8578224364285
 all,2026-09-14,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,7066449271754
-all,2026-09-14,tencent/hy3-20260706,Hy3,tencent,4780910580939
+all,2026-09-14,tencent/hy3-20260706,hy3-20260706,tencent,4780910580939
 all,2026-09-14,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,4493945596793
 all,2026-09-14,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,3772797649173
 all,2026-09-14,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,3000271060047
@@ -4552,7 +4552,7 @@ all,2026-09-21,openai/gpt-6-luna-20260922,GPT-6 Luna,openai,2856586328688
 all,2026-09-21,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,2798777855203
 all,2026-09-21,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,2775904909942
 all,2026-09-21,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,2575751139813
-all,2026-09-21,tencent/hy3-20260706,Hy3,tencent,2568933723541
+all,2026-09-21,tencent/hy3-20260706,hy3-20260706,tencent,2568933723541
 all,2026-09-21,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,2156462897700
 all,2026-09-21,openai/gpt-5.6-sol-20260709,GPT-5.6 Sol,openai,1676618920184
 all,2026-09-21,meta/muse-spark-1.3-contributor-20260902,Muse Spark 1.3 Contributor,meta,1670770467899
@@ -4604,7 +4604,7 @@ all,2026-09-28,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,30999004838
 all,2026-09-28,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,2943597388018
 all,2026-09-28,anthropic/claude-opus-5.5-20260921,Claude Opus 5.5,anthropic,2462869904669
 all,2026-09-28,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,2182073757590
-all,2026-09-28,tencent/hy3-20260706,Hy3,tencent,2071551074261
+all,2026-09-28,tencent/hy3-20260706,hy3-20260706,tencent,2071551074261
 all,2026-09-28,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,1619227001237
 all,2026-09-28,meta/muse-spark-1.3-contributor-20260902,Muse Spark 1.3 Contributor,meta,1433274769282
 all,2026-09-28,openai/gpt-6-astra-20260903,GPT-6 Astra,openai,1408675417506
@@ -4654,7 +4654,7 @@ all,2026-10-05,stealth/space-bunny-alpha,space-bunny-alpha,stealth,4197179129850
 all,2026-10-05,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,3785909480055
 all,2026-10-05,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,3359519733089
 all,2026-10-05,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,3073978903005
-all,2026-10-05,tencent/hy3-20260706,Hy3,tencent,2513950680000
+all,2026-10-05,tencent/hy3-20260706,hy3-20260706,tencent,2513950680000
 all,2026-10-05,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,2427859882692
 all,2026-10-05,meta/muse-spark-1.3-contributor-20260902,Muse Spark 1.3 Contributor,meta,2265832810446
 all,2026-10-05,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,2150271647343
@@ -4704,7 +4704,7 @@ all,2026-10-12,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-
 all,2026-10-12,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,4693076487383
 all,2026-10-12,deepseek/deepseek-v4.1-flash-20261017,DeepSeek V4.1 Flash 1017,deepseek,3712203334466
 all,2026-10-12,meta/muse-spark-1.3-contributor-20260902,Muse Spark 1.3 Contributor,meta,3269854152376
-all,2026-10-12,tencent/hy3-20260706,Hy3,tencent,3107706348757
+all,2026-10-12,tencent/hy3-20260706,hy3-20260706,tencent,3107706348757
 all,2026-10-12,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,3025292015287
 all,2026-10-12,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,3022226295618
 all,2026-10-12,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,2449245878727
@@ -4755,7 +4755,7 @@ all,2026-10-19,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-
 all,2026-10-19,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,5047235569064
 all,2026-10-19,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,3990309168662
 all,2026-10-19,stepfun/step-5-preview-20261008,step-5-preview-20261008,stepfun,3630139207115
-all,2026-10-19,tencent/hy3-20260706,Hy3,tencent,3052946083362
+all,2026-10-19,tencent/hy3-20260706,hy3-20260706,tencent,3052946083362
 all,2026-10-19,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,2976825395027
 all,2026-10-19,openai/gpt-6.1-sol-20260929,GPT-6.1 Sol,openai,2810699848941
 all,2026-10-19,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,2806401739828
@@ -4807,7 +4807,7 @@ all,2026-10-26,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,4225781537450
 all,2026-10-26,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,3938338329560
 all,2026-10-26,openai/gpt-6.1-sol-20260929,GPT-6.1 Sol,openai,3749368507888
 all,2026-10-26,typesafe/jev-1.13-20260917,jev-1.13-20260917,typesafe,3136410483618
-all,2026-10-26,tencent/hy3-20260706,Hy3,tencent,3065442098422
+all,2026-10-26,tencent/hy3-20260706,hy3-20260706,tencent,3065442098422
 all,2026-10-26,xiaomi/mimo-v2.6-flash-20260921,MiMo-V2.6-Flash,xiaomi,3016733802837
 all,2026-10-26,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,2987922061055
 all,2026-10-26,anthropic/claude-haiku-5.5-20261007,Claude Haiku 5.5,anthropic,2790374535601
@@ -4865,7 +4865,7 @@ all,2026-11-02,nvidia/nemotron-3.5-super-vl-20261015:free,nemotron-3.5-super-vl-
 all,2026-11-02,meta/muse-spark-1.3-contributor-20260902,Muse Spark 1.3 Contributor,meta,2797412106260
 all,2026-11-02,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,2749269634845
 all,2026-11-02,anthropic/claude-haiku-5.5-20261007,Claude Haiku 5.5,anthropic,2656212387717
-all,2026-11-02,tencent/hy3-20260706,Hy3,tencent,2481124558840
+all,2026-11-02,tencent/hy3-20260706,hy3-20260706,tencent,2481124558840
 all,2026-11-02,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,2369189377405
 all,2026-11-02,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,2281952421630
 all,2026-11-02,xiaomi/mimo-v2.6-flash-20260921,MiMo-V2.6-Flash,xiaomi,2249973476071
@@ -4917,7 +4917,7 @@ all,2026-11-09,anthropic/claude-haiku-5.5-20261007,Claude Haiku 5.5,anthropic,27
 all,2026-11-09,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,2552909207228
 all,2026-11-09,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,2167555914382
 all,2026-11-09,typesafe/jev-1.14-20261014,jev-1.14-20261014,typesafe,2080333297787
-all,2026-11-09,tencent/hy3-20260706,Hy3,tencent,2049990304581
+all,2026-11-09,tencent/hy3-20260706,hy3-20260706,tencent,2049990304581
 all,2026-11-09,baidu/ernie-5.5-flash-preview-20261110:free,ernie-5.5-flash-preview-20261110:free,baidu,1946548614621
 all,2026-11-09,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,1794759651649
 all,2026-11-09,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,1626213365173
@@ -5145,7 +5145,7 @@ programming,2025-05-19,qwen/qwen-2.5-coder-32b-instruct,Qwen2.5 Coder 32B Instru
 programming,2025-05-19,mistralai/codestral-2501,codestral-2501,mistralai,50652000
 programming,2025-05-19,qwen/qwen-turbo-2024-11-01,qwen-turbo-2024-11-01,qwen,47126400
 programming,2025-05-19,x-ai/grok-3-mini-beta,grok-3-mini-beta,x-ai,39763600
-programming,2025-05-19,openai/o3-2025-04-16,o3,openai,39172800
+programming,2025-05-19,openai/o3-2025-04-16,o3-2025-04-16,openai,39172800
 programming,2025-05-19,openai/o1-2024-12-17,o1-2024-12-17,openai,38117600
 programming,2025-05-19,perplexity/llama-3.1-sonar-small-128k-online,llama-3.1-sonar-small-128k-online,perplexity,36451600
 programming,2025-05-19,meta-llama/llama-3.1-70b-instruct,Llama 3.1 70B Instruct,meta-llama,33760000
@@ -5243,7 +5243,7 @@ programming,2025-06-02,deepseek/deepseek-r1-distill-llama-70b,deepseek-r1-distil
 programming,2025-06-02,anthropic/claude-3.5-sonnet-20240620,claude-3.5-sonnet-20240620,anthropic,568913600
 programming,2025-06-02,mistralai/codestral-2501,codestral-2501,mistralai,520308800
 programming,2025-06-02,deepseek/deepseek-r1-0528-qwen3-8b,deepseek-r1-0528-qwen3-8b,deepseek,498285200
-programming,2025-06-02,openai/o3-2025-04-16,o3,openai,378168000
+programming,2025-06-02,openai/o3-2025-04-16,o3-2025-04-16,openai,378168000
 programming,2025-06-02,openai/codex-mini,codex-mini,openai,285091600
 programming,2025-06-02,meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B Instruct,meta-llama,195923200
 programming,2025-06-02,qwen/qwq-32b,qwq-32b,qwen,192722000
@@ -5283,7 +5283,7 @@ programming,2025-06-09,qwen/qwen-2.5-72b-instruct,Qwen2.5 72B Instruct,qwen,1425
 programming,2025-06-09,qwen/qwen3-32b-04-28,Qwen3 32B,qwen,1346413600
 programming,2025-06-09,x-ai/grok-3-mini-beta,grok-3-mini-beta,x-ai,1178856800
 programming,2025-06-09,meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B Instruct,meta-llama,1101246000
-programming,2025-06-09,openai/o3-2025-04-16,o3,openai,1081529200
+programming,2025-06-09,openai/o3-2025-04-16,o3-2025-04-16,openai,1081529200
 programming,2025-06-09,anthropic/claude-3.5-sonnet-20240620,claude-3.5-sonnet-20240620,anthropic,1059756400
 programming,2025-06-09,anthropic/claude-3-5-haiku,claude-3-5-haiku,anthropic,1037026400
 programming,2025-06-09,meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B Instruct,meta-llama,961775200
@@ -5341,7 +5341,7 @@ programming,2025-06-16,openai/gpt-4.1-nano-2025-04-14,GPT-4.1 Nano,openai,944469
 programming,2025-06-16,meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B Instruct,meta-llama,944402800
 programming,2025-06-16,deepseek/deepseek-r1-distill-llama-70b,deepseek-r1-distill-llama-70b,deepseek,915562400
 programming,2025-06-16,qwen/qwen-2.5-coder-32b-instruct,Qwen2.5 Coder 32B Instruct,qwen,894491200
-programming,2025-06-16,openai/o3-2025-04-16,o3,openai,671712800
+programming,2025-06-16,openai/o3-2025-04-16,o3-2025-04-16,openai,671712800
 programming,2025-06-16,mistralai/codestral-2501,codestral-2501,mistralai,642377600
 programming,2025-06-16,meta-llama/llama-3.2-3b-instruct,Llama 3.2 3B Instruct,meta-llama,622136400
 programming,2025-06-16,openai/chatgpt-4o-latest,chatgpt-4o-latest,openai,599566000
@@ -5448,7 +5448,7 @@ programming,2025-06-30,minimax/minimax-m1,minimax-m1,minimax,708820000
 programming,2025-06-30,openai/gpt-4o-mini-2024-07-18,GPT-4o-mini (2024-07-18),openai,689916800
 programming,2025-06-30,meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B Instruct,meta-llama,624804400
 programming,2025-06-30,deepseek/deepseek-r1-0528-qwen3-8b,deepseek-r1-0528-qwen3-8b,deepseek,621582400
-programming,2025-06-30,openai/o3-2025-04-16,o3,openai,600174400
+programming,2025-06-30,openai/o3-2025-04-16,o3-2025-04-16,openai,600174400
 programming,2025-06-30,meta-llama/llama-3.2-1b-instruct,llama-3.2-1b-instruct,meta-llama,484260000
 programming,2025-06-30,meta-llama/llama-4-scout-17b-16e-instruct,Llama 4 Scout,meta-llama,482385200
 programming,2025-06-30,baidu/ernie-4.5-300b-a47b,ernie-4.5-300b-a47b,baidu,410296000
@@ -5486,7 +5486,7 @@ programming,2025-07-07,deepseek/deepseek-r1,deepseek-r1,deepseek,1398555200
 programming,2025-07-07,meta-llama/llama-4-maverick-17b-128e-instruct,Llama 4 Maverick,meta-llama,1390466800
 programming,2025-07-07,openai/o4-mini-high-2025-04-16,o4-mini-high-2025-04-16,openai,1359068400
 programming,2025-07-07,meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B Instruct,meta-llama,1285303600
-programming,2025-07-07,openai/o3-2025-04-16,o3,openai,1232566800
+programming,2025-07-07,openai/o3-2025-04-16,o3-2025-04-16,openai,1232566800
 programming,2025-07-07,mistralai/devstral-medium-2507,devstral-medium-2507,mistralai,1177091600
 programming,2025-07-07,meta-llama/llama-3.1-70b-instruct,Llama 3.1 70B Instruct,meta-llama,1007929200
 programming,2025-07-07,deepseek/deepseek-r1-distill-llama-70b,deepseek-r1-distill-llama-70b,deepseek,982208000
@@ -5551,7 +5551,7 @@ programming,2025-07-14,meta-llama/llama-3.2-1b-instruct,llama-3.2-1b-instruct,me
 programming,2025-07-14,google/gemma-3-27b-it,Gemma 3 27B,google,635394800
 programming,2025-07-14,meta-llama/llama-3.2-3b-instruct,Llama 3.2 3B Instruct,meta-llama,615848000
 programming,2025-07-14,qwen/qwen3-235b-a22b-04-28,qwen3-235b-a22b-04-28,qwen,605354400
-programming,2025-07-14,openai/o3-2025-04-16,o3,openai,574270800
+programming,2025-07-14,openai/o3-2025-04-16,o3-2025-04-16,openai,574270800
 programming,2025-07-14,mistralai/mistral-small-3.2-24b-instruct-2506,Mistral Small 3.2 24B,mistralai,483860000
 programming,2025-07-14,meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B Instruct,meta-llama,472713600
 programming,2025-07-14,mistralai/devstral-small-2505,devstral-small-2505,mistralai,414720000
@@ -5650,7 +5650,7 @@ programming,2025-07-28,qwen/qwen-plus-2025-01-25,Qwen-Plus,qwen,1026668800
 programming,2025-07-28,qwen/qwen3-235b-a22b-04-28,qwen3-235b-a22b-04-28,qwen,975199200
 programming,2025-07-28,tngtech/deepseek-r1t2-chimera,DeepSeek R1T2 Chimera,tngtech,896485200
 programming,2025-07-28,google/gemini-flash-1.5,gemini-flash-1.5,google,851872000
-programming,2025-07-28,openai/o3-2025-04-16,o3,openai,796448400
+programming,2025-07-28,openai/o3-2025-04-16,o3-2025-04-16,openai,796448400
 programming,2025-07-28,openai/chatgpt-4o-latest,chatgpt-4o-latest,openai,768592000
 programming,2025-07-28,google/gemini-2.0-flash-lite-001,gemini-2.0-flash-lite-001,google,720229200
 programming,2025-07-28,openai/o4-mini-high-2025-04-16,o4-mini-high-2025-04-16,openai,712085600
@@ -5759,7 +5759,7 @@ programming,2025-08-11,anthropic/claude-3-5-haiku,claude-3-5-haiku,anthropic,692
 programming,2025-08-11,openai/gpt-4.1-nano-2025-04-14,GPT-4.1 Nano,openai,641651200
 programming,2025-08-11,x-ai/grok-3-mini,grok-3-mini,x-ai,585432000
 programming,2025-08-11,meta-llama/llama-3.3-70b-instruct,Llama 3.3 70B Instruct,meta-llama,546587600
-programming,2025-08-11,openai/o3-2025-04-16,o3,openai,450740000
+programming,2025-08-11,openai/o3-2025-04-16,o3-2025-04-16,openai,450740000
 programming,2025-08-11,deepseek/deepseek-r1-0528-qwen3-8b,deepseek-r1-0528-qwen3-8b,deepseek,446903600
 programming,2025-08-11,openai/gpt-4o-mini-2024-07-18,GPT-4o-mini (2024-07-18),openai,444372000
 programming,2025-08-18,anthropic/claude-4-sonnet-20250522,claude-4-sonnet-20250522,anthropic,343553088800
@@ -6318,7 +6318,7 @@ programming,2025-10-27,deepseek/deepseek-chat-v3-0324,DeepSeek V3 0324,deepseek,
 programming,2025-10-27,google/gemini-2.0-flash-lite-001,gemini-2.0-flash-lite-001,google,1483398000
 programming,2025-10-27,tngtech/deepseek-r1t2-chimera,DeepSeek R1T2 Chimera,tngtech,1433579600
 programming,2025-10-27,qwen/qwen3-coder-flash,Qwen3 Coder Flash,qwen,1353820000
-programming,2025-10-27,openai/o3-2025-04-16,o3,openai,1288620000
+programming,2025-10-27,openai/o3-2025-04-16,o3-2025-04-16,openai,1288620000
 programming,2025-10-27,openai/gpt-5-chat-2025-08-07,gpt-5-chat-2025-08-07,openai,1123312000
 programming,2025-10-27,qwen/qwen3-coder-plus,qwen3-coder-plus,qwen,1109716800
 programming,2025-10-27,x-ai/grok-3,grok-3,x-ai,1105364400
@@ -6346,7 +6346,7 @@ programming,2025-11-03,z-ai/glm-4.5-air,GLM 4.5 Air,z-ai,6728626800
 programming,2025-11-03,openai/gpt-5-mini-2025-08-07,GPT-5 Mini,openai,6721744400
 programming,2025-11-03,openrouter/polaris-alpha,polaris-alpha,openrouter,6242895200
 programming,2025-11-03,z-ai/glm-4.5,GLM 4.5,z-ai,5733222800
-programming,2025-11-03,openai/o3-2025-04-16,o3,openai,5318140000
+programming,2025-11-03,openai/o3-2025-04-16,o3-2025-04-16,openai,5318140000
 programming,2025-11-03,anthropic/claude-3-7-sonnet-20250219,claude-3-7-sonnet-20250219,anthropic,4999656400
 programming,2025-11-03,google/gemini-2.5-flash-preview-09-2025,gemini-2.5-flash-preview-09-2025,google,4026464000
 programming,2025-11-03,google/gemini-2.0-flash-001,gemini-2.0-flash-001,google,3955393200
@@ -8207,7 +8207,7 @@ programming,2026-07-13,google/gemini-3.1-pro-preview-20260219,Gemini 3.1 Pro Pre
 programming,2026-07-13,google/gemini-2.5-flash-lite,Gemini 2.5 Flash Lite,google,27260042000
 programming,2026-07-13,minimax/minimax-m2.5-20260211,MiniMax M2.5,minimax,21306792800
 programming,2026-07-13,anthropic/claude-4.5-sonnet-20250929,Claude Sonnet 4.5,anthropic,19677036800
-programming,2026-07-13,tencent/hy3-20260706,Hy3,tencent,19438814400
+programming,2026-07-13,tencent/hy3-20260706,hy3-20260706,tencent,19438814400
 programming,2026-07-13,qwen/qwen3-coder-next-2025-02-03,Qwen3 Coder Next,qwen,18938978800
 programming,2026-07-13,qwen/qwen3.6-plus-04-02,Qwen3.6 Plus,qwen,17641935200
 programming,2026-07-20,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,13932002933600
@@ -8218,7 +8218,7 @@ programming,2026-07-20,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 042
 programming,2026-07-20,tencent/hy3-20260706:free,hy3-20260706:free,tencent,1132056565600
 programming,2026-07-20,minimax/minimax-m3-20260531,MiniMax M3,minimax,986007580800
 programming,2026-07-20,stepfun/step-3.7-flash-20260528,Step 3.7 Flash,stepfun,953298565600
-programming,2026-07-20,tencent/hy3-20260706,Hy3,tencent,873689568800
+programming,2026-07-20,tencent/hy3-20260706,hy3-20260706,tencent,873689568800
 programming,2026-07-20,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,780528988000
 programming,2026-07-20,other,All other models,other,632298654100
 programming,2026-07-20,anthropic/claude-4.8-opus-20260528,Claude Opus 4.8,anthropic,516746031200
@@ -8267,7 +8267,7 @@ programming,2026-07-27,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-
 programming,2026-07-27,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,1372122964000
 programming,2026-07-27,deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,1345997072800
 programming,2026-07-27,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,1162765312800
-programming,2026-07-27,tencent/hy3-20260706,Hy3,tencent,1107504219200
+programming,2026-07-27,tencent/hy3-20260706,hy3-20260706,tencent,1107504219200
 programming,2026-07-27,inclusionai/ling-3.0-flash-20260723:free,ling-3.0-flash-20260723:free,inclusionai,1105631800800
 programming,2026-07-27,minimax/minimax-m3-20260531,MiniMax M3,minimax,937359347200
 programming,2026-07-27,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,904462052800
@@ -8317,7 +8317,7 @@ programming,2026-08-03,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 073
 programming,2026-08-03,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,3683525024000
 programming,2026-08-03,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,3426403339200
 programming,2026-08-03,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,1955177985600
-programming,2026-08-03,tencent/hy3-20260706,Hy3,tencent,1938973696000
+programming,2026-08-03,tencent/hy3-20260706,hy3-20260706,tencent,1938973696000
 programming,2026-08-03,google/gemini-3.6-flash-20260721,Gemini 3.6 Flash,google,1638583352000
 programming,2026-08-03,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,1422567082400
 programming,2026-08-03,deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,1113288988800
@@ -8367,7 +8367,7 @@ programming,2026-08-10,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 073
 programming,2026-08-10,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,4622460284800
 programming,2026-08-10,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,4294956936000
 programming,2026-08-10,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,3592236820000
-programming,2026-08-10,tencent/hy3-20260706,Hy3,tencent,2938530208000
+programming,2026-08-10,tencent/hy3-20260706,hy3-20260706,tencent,2938530208000
 programming,2026-08-10,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,1905209590400
 programming,2026-08-10,google/gemini-3.6-flash-20260721,Gemini 3.6 Flash,google,1644635727200
 programming,2026-08-10,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,1259655576000
@@ -8420,7 +8420,7 @@ programming,2026-08-17,deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 073
 programming,2026-08-17,nvidia/nemotron-3-ultra-550b-a55b-20260604:free,nemotron-3-ultra-550b-a55b-20260604:free,nvidia,5285873904000
 programming,2026-08-17,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,3137573385600
 programming,2026-08-17,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,2780841306400
-programming,2026-08-17,tencent/hy3-20260706,Hy3,tencent,2116707941600
+programming,2026-08-17,tencent/hy3-20260706,hy3-20260706,tencent,2116707941600
 programming,2026-08-17,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,1203302616000
 programming,2026-08-17,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,1187055589600
 programming,2026-08-17,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,995417880000
@@ -8474,7 +8474,7 @@ programming,2026-08-24,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,3082090436800
 programming,2026-08-24,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,2699509898400
 programming,2026-08-24,minimax/minimax-m3-20260531:free,minimax-m3-20260531:free,minimax,2678695688000
 programming,2026-08-24,google/gemini-3.7-flash-20260813,Gemini 3.7 Flash,google,2447801060000
-programming,2026-08-24,tencent/hy3-20260706,Hy3,tencent,1487067056000
+programming,2026-08-24,tencent/hy3-20260706,hy3-20260706,tencent,1487067056000
 programming,2026-08-24,other,All other models,other,1213585678000
 programming,2026-08-24,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,1167005865600
 programming,2026-08-24,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,1029622152000
@@ -8530,7 +8530,7 @@ programming,2026-08-31,google/gemini-3.7-flash-20260813,Gemini 3.7 Flash,google,
 programming,2026-08-31,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,1195735025600
 programming,2026-08-31,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,1171322496000
 programming,2026-08-31,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,1050429924000
-programming,2026-08-31,tencent/hy3-20260706,Hy3,tencent,819540699200
+programming,2026-08-31,tencent/hy3-20260706,hy3-20260706,tencent,819540699200
 programming,2026-08-31,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,765944896000
 programming,2026-08-31,minimax/minimax-m2.7-20260318:free,minimax-m2.7-20260318:free,minimax,761785448000
 programming,2026-08-31,inclusionai/ling-3.0-flash-fin-20260827:free,ling-3.0-flash-fin-20260827:free,inclusionai,725164344000
@@ -8582,7 +8582,7 @@ programming,2026-09-07,z-ai/glm-5.3-20260816,GLM 5.3,z-ai,1186896527200
 programming,2026-09-07,upstage/solar-pro4-20260810,Solar Pro 4,upstage,1070481173600
 programming,2026-09-07,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,963232044800
 programming,2026-09-07,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,871473085600
-programming,2026-09-07,tencent/hy3-20260706,Hy3,tencent,813988719200
+programming,2026-09-07,tencent/hy3-20260706,hy3-20260706,tencent,813988719200
 programming,2026-09-07,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,741542880000
 programming,2026-09-07,inclusionai/ling-3.0-flash-fin-20260827:free,ling-3.0-flash-fin-20260827:free,inclusionai,728516168000
 programming,2026-09-07,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,660518288000
@@ -8633,7 +8633,7 @@ programming,2026-09-14,openai/gpt-6-astra-20260903,GPT-6 Astra,openai,1171309165
 programming,2026-09-14,inclusionai/ling-3.0-flash-fin-20260827:free,ling-3.0-flash-fin-20260827:free,inclusionai,1077933856000
 programming,2026-09-14,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,1053075568800
 programming,2026-09-14,stealth/union-alpha,union-alpha,stealth,1016342176000
-programming,2026-09-14,tencent/hy3-20260706,Hy3,tencent,1000852616800
+programming,2026-09-14,tencent/hy3-20260706,hy3-20260706,tencent,1000852616800
 programming,2026-09-14,deepseek/deepseek-v4-flash-20260731:free,deepseek-v4-flash-20260731:free,deepseek,875955232000
 programming,2026-09-14,moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,842036361600
 programming,2026-09-14,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,722179032000
@@ -8692,7 +8692,7 @@ programming,2026-09-21,minimax/minimax-m3-20260531,MiniMax M3,minimax,6204616152
 programming,2026-09-21,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,588705544000
 programming,2026-09-21,xiaomi/mimo-v2.6-pro-20260921,MiMo-V2.6-Pro,xiaomi,573137530400
 programming,2026-09-21,openai/gpt-5.6-sol-20260709,GPT-5.6 Sol,openai,549986227200
-programming,2026-09-21,tencent/hy3-20260706,Hy3,tencent,456510721600
+programming,2026-09-21,tencent/hy3-20260706,hy3-20260706,tencent,456510721600
 programming,2026-09-21,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,444598248000
 programming,2026-09-21,anthropic/claude-opus-5.5-20260921,Claude Opus 5.5,anthropic,439208288000
 programming,2026-09-21,anthropic/claude-sonnet-5-20260630,Claude Sonnet 5,anthropic,411367974400
@@ -8746,7 +8746,7 @@ programming,2026-09-28,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,53594185
 programming,2026-09-28,upstage/solar-mini4-20260922,solar-mini4-20260922,upstage,515419952000
 programming,2026-09-28,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,439048496000
 programming,2026-09-28,openai/gpt-6.1-sol-20260929,GPT-6.1 Sol,openai,419115429600
-programming,2026-09-28,tencent/hy3-20260706,Hy3,tencent,338154003200
+programming,2026-09-28,tencent/hy3-20260706,hy3-20260706,tencent,338154003200
 programming,2026-09-28,openai/gpt-6-sol-20260922,GPT-6 Sol,openai,318829779200
 programming,2026-09-28,deepseek/deepseek-v4-pro-20260813,DeepSeek V4 Pro 0813,deepseek,316267989600
 programming,2026-09-28,dots-studio/dots-3-note-preview-20260813:free,dots-3-note-preview-20260813:free,dots-studio,289385600000
@@ -8797,7 +8797,7 @@ programming,2026-10-05,dots-studio/dots-3-note-preview-20260813:free,dots-3-note
 programming,2026-10-05,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,476946992000
 programming,2026-10-05,minimax/minimax-m3-20260531,MiniMax M3,minimax,461859694400
 programming,2026-10-05,inclusionai/ling-3.1-flash-20261002,Ling 3.1 Flash,inclusionai,460971240000
-programming,2026-10-05,tencent/hy3-20260706,Hy3,tencent,442509913600
+programming,2026-10-05,tencent/hy3-20260706,hy3-20260706,tencent,442509913600
 programming,2026-10-05,meta/muse-spark-1.3-20260902,Muse Spark 1.3,meta,411532216000
 programming,2026-10-05,openai/gpt-5.6-luna-20260709,GPT-5.6 Luna,openai,384359847200
 programming,2026-10-05,xiaomi/mimo-v2.5-20260422,mimo-v2.5-20260422,xiaomi,365405978400
@@ -8846,7 +8846,7 @@ programming,2026-10-12,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 042
 programming,2026-10-12,minimax/minimax-m3-20260531,MiniMax M3,minimax,387084528800
 programming,2026-10-12,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,382945164800
 programming,2026-10-12,nvidia/nemotron-3.5-super-vl-20261015:free,nemotron-3.5-super-vl-20261015:free,nvidia,381703312000
-programming,2026-10-12,tencent/hy3-20260706,Hy3,tencent,363813956800
+programming,2026-10-12,tencent/hy3-20260706,hy3-20260706,tencent,363813956800
 programming,2026-10-12,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,315783956800
 programming,2026-10-12,poolside/laguna-s-2.1-20260720:free,laguna-s-2.1-20260720:free,poolside,312982800000
 programming,2026-10-12,dots-studio/dots-3-note-preview-20260813:free,dots-3-note-preview-20260813:free,dots-studio,301782816000
@@ -8897,7 +8897,7 @@ programming,2026-10-19,xiaomi/mimo-v2.6-pro-20260921,MiMo-V2.6-Pro,xiaomi,310480
 programming,2026-10-19,upstage/solar-pro4-20260810,Solar Pro 4,upstage,304726880000
 programming,2026-10-19,upstage/solar-mini4-20260922,solar-mini4-20260922,upstage,282574000000
 programming,2026-10-19,minimax/minimax-m3-20260531,MiniMax M3,minimax,270503070400
-programming,2026-10-19,tencent/hy3-20260706,Hy3,tencent,266437440000
+programming,2026-10-19,tencent/hy3-20260706,hy3-20260706,tencent,266437440000
 programming,2026-10-19,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,244887329600
 programming,2026-10-19,moonshotai/kimi-k3.1-pro-20261023,Kimi K3.1 Pro,moonshotai,226197264000
 programming,2026-10-19,deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,214021834400
@@ -8946,7 +8946,7 @@ programming,2026-10-26,z-ai/glm-5.2-20260616,GLM 5.2,z-ai,370344749600
 programming,2026-10-26,nvidia/nemotron-3.5-lightning-20260807:free,nemotron-3.5-lightning-20260807:free,nvidia,343993880000
 programming,2026-10-26,upstage/solar-mini4-20260922,solar-mini4-20260922,upstage,287875480000
 programming,2026-10-26,anthropic/claude-sonnet-5.5-20260928,Claude Sonnet 5.5,anthropic,267261880000
-programming,2026-10-26,tencent/hy3-20260706,Hy3,tencent,247835240000
+programming,2026-10-26,tencent/hy3-20260706,hy3-20260706,tencent,247835240000
 programming,2026-10-26,upstage/solar-pro4-20260810,Solar Pro 4,upstage,243871680000
 programming,2026-10-26,xiaomi/mimo-v2.6-pro-20260921,MiMo-V2.6-Pro,xiaomi,211927451200
 programming,2026-10-26,google/gemini-4-argon-20261013,Gemini 4 Argon,google,209393689600
@@ -9005,7 +9005,7 @@ programming,2026-11-02,nvidia/nemotron-3.5-super-vl-20261015,Nemotron 3.5 Super 
 programming,2026-11-02,dots-studio/dots-3-note-preview-20260813:free,dots-3-note-preview-20260813:free,dots-studio,143081600000
 programming,2026-11-02,google/gemini-3.8-flash-20260902,Gemini 3.8 Flash,google,128257369600
 programming,2026-11-02,google/gemini-4-argon-20261013,Gemini 4 Argon,google,124087609600
-programming,2026-11-02,tencent/hy3-20260706,Hy3,tencent,121197880000
+programming,2026-11-02,tencent/hy3-20260706,hy3-20260706,tencent,121197880000
 programming,2026-11-02,anthropic/claude-haiku-5.5-20261007,Claude Haiku 5.5,anthropic,115344560000
 programming,2026-11-02,xiaomi/mimo-v2.6-pro-20260921,MiMo-V2.6-Pro,xiaomi,113412142400
 programming,2026-11-02,openai/gpt-6.1-terra-20261026,GPT-6.1 Terra,openai,110593625600
@@ -9064,7 +9064,7 @@ programming,2026-11-09,xiaomi/mimo-v2.6-pro-20260921,MiMo-V2.6-Pro,xiaomi,853730
 programming,2026-11-09,meta/muse-ember-20261109,Muse Ember,meta,82383496800
 programming,2026-11-09,nvidia/nemotron-3.5-super-vl-20261015,Nemotron 3.5 Super VL,nvidia,81929251200
 programming,2026-11-09,dots-studio/dots-3-note-preview-20260813:free,dots-3-note-preview-20260813:free,dots-studio,81361600000
-programming,2026-11-09,tencent/hy3-20260706,Hy3,tencent,81083760000
+programming,2026-11-09,tencent/hy3-20260706,hy3-20260706,tencent,81083760000
 programming,2026-11-09,google/gemini-4-argon-20261013,Gemini 4 Argon,google,80916776000
 programming,2026-11-09,google/gemini-4-carbon-20261110,Gemini 4 Carbon,google,79033465600
 programming,2026-11-09,deepseek/deepseek-v4-pro-20260813,DeepSeek V4 Pro 0813,deepseek,73352848000
