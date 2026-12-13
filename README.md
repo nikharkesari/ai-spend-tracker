@@ -15,6 +15,7 @@ It started from a LinkedIn post arguing Anthropic is losing coding share to chea
 | Weekly token share by company since Jan 2025 (all usage / programming) | OpenRouter Datasets API |
 | List prices per model, saved each week | OpenRouter Models API |
 | Coding spend vs tokens, "price paid" per token, per-snapshot trend | "Top models by task" chart on openrouter.ai/rankings, copied weekly |
+| Muse Spark (Meta) weekly tokens, share and rank | OpenRouter Datasets API (change `TRACKED` in index.html to follow another model family) |
 
 "Price paid" = share of spend ÷ share of tokens, so 1.0× is the average price per token in that task. It reflects real spending, including caching discounts and the input/output mix.
 

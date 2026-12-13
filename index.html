@@ -122,6 +122,23 @@
     <div class="chart" id="trend" style="min-height: 300px"></div>
   </section>
 
+  <section id="muse-spark">
+    <h2>Muse Spark (Meta): weekly trend</h2>
+    <p class="sub">All Muse Spark versions combined. A gap in the chart means no Muse Spark version made OpenRouter's weekly top 50 that week.</p>
+    <div class="tiles" aria-label="Muse Spark headline figures">
+      <div class="tile"><span class="lbl" id="m-tok-l">Tokens processed</span><span class="val" id="m-tok">—</span><span class="chg" id="m-tok-c">&nbsp;</span></div>
+      <div class="tile"><span class="lbl">Share of all OpenRouter tokens</span><span class="val" id="m-all">—</span><span class="chg" id="m-all-c">&nbsp;</span></div>
+      <div class="tile"><span class="lbl">Share of programming tokens</span><span class="val" id="m-prog">—</span><span class="chg" id="m-prog-c">&nbsp;</span></div>
+      <div class="tile"><span class="lbl">Rank among all models</span><span class="val" id="m-rank">—</span><span class="chg" id="m-rank-c">&nbsp;</span></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background: var(--accent)"></i>Share of all usage</span>
+      <span><i class="sw" style="background: var(--g-openai)"></i>Share of programming</span>
+    </div>
+    <div class="chart" id="muse-chart" style="min-height: 260px"></div>
+    <p class="sub" id="muse-note"></p>
+  </section>
+
   <section id="coding-snapshots">
     <h2>Coding spend share by company, per snapshot</h2>
     <p class="sub">OpenRouter publishes no feed or history for its task chart, so each point is a copy taken from the website. Points build up as snapshots are added.</p>
@@ -204,6 +221,70 @@
     }).sort((a, b) => (b.spend ?? -1) - (a.spend ?? -1) || (b.tokens ?? 0) - (a.tokens ?? 0)) };
   }
 
+  // ---------- tracked model family (Muse Spark) ----------
+  // To track another family, change the name and the test on the model name.
+  const TRACKED = { name: 'Muse Spark', test: (model) => /^Muse Spark\b/i.test(model) };
+
+  function trackedWeekly(usage) {
+    const out = {};
+    for (const cat of ['all', 'programming']) {
+      const rows = usage.filter((r) => r.category === cat);
+      const weeks = [...new Set(rows.map((r) => r.week_start))].sort();
+      out[cat] = weeks.map((w) => {
+        const wk = rows.filter((r) => r.week_start === w);
+        const total = d3.sum(wk, (r) => +r.tokens);
+        const ranked = wk.filter((r) => r.model_slug !== 'other').sort((a, b) => b.tokens - a.tokens);
+        const mine = ranked.map((r, i) => ({ ...r, rank: i + 1 })).filter((r) => TRACKED.test(r.model));
+        const tokens = d3.sum(mine, (r) => +r.tokens);
+        return { week: w, tokens: mine.length ? tokens : null, share: mine.length ? 100 * tokens / total : null,
+          best: mine.length ? mine[0] : null, versions: mine.map((r) => r.model) };
+      });
+    }
+    return out;
+  }
+
+  function drawTracked(tw, tasks, prices) {
+    const all = tw.all, prog = tw.programming;
+    const lastAll = all[all.length - 1], prevAll = all[all.length - 2];
+    const lastProg = prog.find((p) => p.week === lastAll.week), prevProg = prevAll ? prog.find((p) => p.week === prevAll.week) : null;
+    const chg = (a, b, unit) => a == null || b == null ? 'Not in the top 50 the week before' : `${signed(a - b)}${unit} vs week before`;
+    setText('m-tok-l', `Tokens processed, week of ${day(lastAll.week)}`);
+    setText('m-tok', lastAll.tokens == null ? '—' : (lastAll.tokens / 1e12).toFixed(2) + 'T');
+    setText('m-tok-c', lastAll.tokens != null && prevAll && prevAll.tokens ? `${signed(100 * (lastAll.tokens / prevAll.tokens - 1))}% vs week before` : ' ');
+    setText('m-all', lastAll.share == null ? '—' : pct(lastAll.share) + '%');
+    setText('m-all-c', chg(lastAll.share, prevAll && prevAll.share, ' pts'));
+    setText('m-prog', lastProg && lastProg.share != null ? pct(lastProg.share) + '%' : '—');
+    setText('m-prog-c', chg(lastProg && lastProg.share, prevProg && prevProg.share, ' pts'));
+    setText('m-rank', lastAll.best ? '#' + lastAll.best.rank : 'Not in top 50');
+    setText('m-rank-c', lastAll.best ? `${lastAll.best.model}${lastProg && lastProg.best ? `, #${lastProg.best.rank} in programming` : ''}` : ' ');
+
+    const toSeries = (arr, label, c) => ({ group: label, color: c, values: arr.map((p) => ({ date: new Date(p.week + 'T00:00:00Z'), v: p.share,
+      extra: p.tokens == null ? '' : `${(p.tokens / 1e12).toFixed(2)}T tokens, best #${p.best.rank}` })) });
+    // start the chart at the first week any version appears
+    const first = [...all, ...prog].filter((p) => p.share != null).map((p) => p.week).sort()[0] || lastAll.week;
+    const from = (arr) => arr.filter((p) => p.week >= first);
+    drawLines($('muse-chart'), [toSeries(from(all), 'All usage', 'var(--accent)'), toSeries(from(prog), 'Programming', 'var(--g-openai)')], {
+      height: 260, aria: `Line chart of ${TRACKED.name}'s weekly share of OpenRouter tokens, all usage and programming.`,
+      tipTitle: (dt) => 'Week of ' + d3.utcFormat('%-d %b %Y')(dt), emptyTip: `No ${TRACKED.name} version in the top 50`
+    });
+
+    // note: versions seen, list prices, coding snapshot
+    const seen = [...new Set([...all, ...prog].flatMap((p) => p.versions))];
+    const lastPrice = prices.map((p) => p.date).sort().pop();
+    const current = [...new Set([...lastAll.versions, ...(lastProg ? lastProg.versions : [])])];
+    const priced = prices.filter((p) => p.date === lastPrice && current.includes(p.model));
+    const snapDate = tasks.map((r) => r.snapshot_date).sort().pop();
+    const inCoding = tasks.filter((r) => r.snapshot_date === snapDate && TRACKED.test(r.model));
+    const parts = [];
+    if (seen.length) parts.push(`Versions that have made the top 50: ${seen.join(', ')}.`);
+    if (priced.length) parts.push('Current list price per million tokens (input / output): ' + priced.map((p) => `${p.model} ${money(p.input_per_m)} / ${money(p.output_per_m)}`).join('; ') + '.');
+    parts.push(inCoding.length
+      ? `In the coding snapshot of ${day(snapDate)}: ` + inCoding.map((r) => `${r.model} ${pct(r.share_pct)}% of coding ${r.metric}`).join(', ') + '.'
+      : `Not in the coding top 10 on ${day(snapDate)}.`);
+    parts.push('Programming shares are OpenRouter estimates from a sample of prompts, so they can move more than all-usage shares.');
+    setText('muse-note', parts.join(' '));
+  }
+
   // ---------- tooltip helpers ----------
   function tipFor(el) {
     let t = el.querySelector(':scope > .tip');
@@ -274,11 +355,15 @@
       .call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
       .call((opts.tickDates ? d3.axisBottom(x).tickValues(opts.tickDates) : d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110)))).tickFormat(opts.xFormat || d3.utcFormat('%b %y')));
-    const line = d3.line().x((v) => x(v.date)).y((v) => y(v.v));
+    const line = d3.line().defined((v) => v.v != null).x((v) => x(v.date)).y((v) => y(v.v));
     for (const s of series) {
-      svg.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', color(s.group)).style('stroke-width', 2);
-      const pts = opts.dots ? s.values : s.values.slice(-1);
-      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (v) => x(v.date)).attr('cy', (v) => y(v.v)).attr('r', 3.5).style('fill', color(s.group));
+      const c = s.color || color(s.group);
+      svg.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', c).style('stroke-width', 2);
+      const known = s.values.filter((v) => v.v != null);
+      // dots on every point, or on the last point and any point standing alone between gaps
+      const pts = opts.dots ? known : s.values.filter((v, i, a) => v.v != null && (i === a.length - 1 || ((a[i - 1]?.v == null) && (a[i + 1]?.v == null))));
+      if (!opts.dots && known.length) pts.push(known[known.length - 1]);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (v) => x(v.date)).attr('cy', (v) => y(v.v)).attr('r', 3.5).style('fill', c);
     }
     const dates = [...new Set(all.map((v) => +v.date))].sort((a, b) => a - b).map((n) => new Date(n));
     const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--axis)').style('display', 'none');
@@ -287,9 +372,9 @@
       .on('pointermove', (ev) => {
         const dt = dates[d3.bisector((d) => d).center(dates, x.invert(d3.pointer(ev)[0]))];
         guide.attr('x1', x(dt)).attr('x2', x(dt)).style('display', null);
-        const lines = series.map((s) => { const v = s.values.find((q) => +q.date === +dt); return v ? [s.group, v.v] : null; })
-          .filter(Boolean).sort((a, b) => b[1] - a[1]).map(([g, v]) => [null, `${g}: ${pct(v)}%`]);
-        showTip(el, tip, ev, [['t', opts.tipTitle(dt)], ...lines]);
+        const lines = series.map((s) => { const v = s.values.find((q) => +q.date === +dt); return v && v.v != null ? [s.group, v.v, v.extra] : null; })
+          .filter(Boolean).sort((a, b) => b[1] - a[1]).map(([g, v, extra]) => [null, `${g}: ${pct(v)}%${extra ? ' · ' + extra : ''}`]);
+        showTip(el, tip, ev, [['t', opts.tipTitle(dt)], ...(lines.length ? lines : [[null, opts.emptyTip || 'No data']])]);
       })
       .on('pointerleave', () => { tip.hidden = true; guide.style('display', 'none'); });
     el.prepend(svg.node());
@@ -338,7 +423,9 @@
     const snapDates = [...new Set(snapRows.map((r) => r.snapshot_date))].sort().map((s) => new Date(s + 'T00:00:00Z'));
     const tickDates = snapDates.length <= 8 ? snapDates : snapDates.filter((d, i) => i % Math.ceil(snapDates.length / 8) === 0);
 
+    const tw = trackedWeekly(usage);
     const render = () => {
+      drawTracked(tw, tasks, prices);
       drawMvw($('mvw'), cg);
       drawTable($('models-table'), cm);
       drawLines($('trend'), trendSeries(), { height: 300, aria: 'Line chart of weekly share of OpenRouter tokens by company since January 2025.', tipTitle: (dt) => 'Week of ' + d3.utcFormat('%-d %b %Y')(dt) });
