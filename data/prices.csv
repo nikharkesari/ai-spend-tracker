@@ -33,10 +33,10 @@ deepseek/deepseek-v3.2-exp,DeepSeek V3.2 Exp,deepseek,0.27,0.41,
 deepseek/deepseek-v4-flash-20260423,DeepSeek V4 Flash 0423,deepseek,0.09,0.18,0.018
 deepseek/deepseek-v4-flash-20260731,DeepSeek V4 Flash 0731,deepseek,0.06,0.18,0.015
 deepseek/deepseek-v4-flash-vision-exp-20260821,DeepSeek V4 Flash Vision Exp,deepseek,0.2156,0.6468,0.0069
-deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,0.813,1.5534,0.2
+deepseek/deepseek-v4-pro-20260423,DeepSeek V4 Pro 0423,deepseek,0.7285,1.5777,0.29
 deepseek/deepseek-v4-pro-20260813,DeepSeek V4 Pro 0813,deepseek,0.55,2.0,0.3
 deepseek/deepseek-v4.1-flash-20260910,DeepSeek V4.1 Flash,deepseek,0.05,0.48,0.018
-deepseek/deepseek-v4.1-flash-20261017,DeepSeek V4.1 Flash 1017,deepseek,0.15,0.6,0.003
+deepseek/deepseek-v4.1-flash-20261017,DeepSeek V4.1 Flash 1017,deepseek,0.036,0.5,0.01
 deepseek/deepseek-r1-0528,R1 0528,deepseek,0.5,2.15,0.35
 google/gemini-2.5-flash-lite,Gemini 2.5 Flash Lite,google,0.1,0.4,0.01
 google/gemini-2.5-pro-preview-06-05,Gemini 2.5 Pro Preview 06-05,google,1.25,10.0,0.125
@@ -58,7 +58,7 @@ google/gemma-2-27b-it,Gemma 2 27B,google,0.65,0.65,
 google/gemma-3-12b-it,Gemma 3 12B,google,0.05,0.15,
 google/gemma-3-27b-it,Gemma 3 27B,google,0.08,0.16,
 google/gemma-3-4b-it,Gemma 3 4B,google,0.05,0.1,
-google/gemma-4-26b-a4b-it-20260403,Gemma 4 26B A4B ,google,0.09,0.27,0.045
+google/gemma-4-26b-a4b-it-20260403,Gemma 4 26B A4B ,google,0.0765,0.2295,0.0382
 google/gemma-4-31b-it-20260402,Gemma 4 31B,google,0.2,0.4,
 gryphe/mythomax-l2-13b,MythoMax 13B,gryphe,0.08,0.11,
 inclusionai/ling-3.1-flash-20261002,Ling 3.1 Flash,inclusionai,0.3,0.9,0.06
@@ -80,7 +80,7 @@ microsoft/phi-4,Phi 4,microsoft,0.07,0.14,
 minimax/minimax-m2.5-20260211,MiniMax M2.5,minimax,0.3,1.2,0.06
 minimax/minimax-m2.7-20260318,MiniMax M2.7,minimax,0.6,1.8,
 minimax/minimax-m3-20260531,MiniMax M3,minimax,0.3,1.2,0.06
-minimax/minimax-m3.1-flash-20261019,MiniMax M3.1 Flash,minimax,0.15,0.6,0.015
+minimax/minimax-m3.1-flash-20261019,MiniMax M3.1 Flash,minimax,0.075,0.3,0.0075
 minimax/minimax-m4-20261203,MiniMax M4,minimax,0.8,3.1,0.05
 mistralai/codestral-2508,Codestral 2508,mistralai,0.3,0.9,0.03
 mistralai/mistral-large-4-0-20261006,Mistral Large 4,mistralai,0.7,2.1,0.07
@@ -96,7 +96,7 @@ moonshotai/kimi-k3-20260715,Kimi K3,moonshotai,1.5,7.5,0.15
 moonshotai/kimi-k3.1-pro-20261023,Kimi K3.1 Pro,moonshotai,0.21,8.1,0.18
 nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,nvidia,0.06,0.24,0.012
 nvidia/nemotron-3-ultra-550b-a55b-20260604,Nemotron 3 Ultra,nvidia,0.3,1.2,0.06
-nvidia/nemotron-3.5-lightning-20260807,Nemotron 3.5 Lightning,nvidia,0.02,0.09,0.005
+nvidia/nemotron-3.5-lightning-20260807,Nemotron 3.5 Lightning,nvidia,0.03,0.15,0.006
 nvidia/nemotron-3.5-super-vl-20261015,Nemotron 3.5 Super VL,nvidia,0.15,0.47,0.02
 openai/gpt-4.1-2025-04-14,GPT-4.1,openai,2.0,8.0,0.5
 openai/gpt-4.1-mini-2025-04-14,GPT-4.1 Mini,openai,0.4,1.6,0.1
@@ -158,7 +158,7 @@ qwen/qwen3.5-plus-20260216,Qwen3.5 Plus 2026-02-15,qwen,0.26,1.56,
 qwen/qwen3.5-122b-a10b-20260224,Qwen3.5-122B-A10B,qwen,0.26,2.08,
 qwen/qwen3.5-27b-20260224,Qwen3.5-27B,qwen,0.26,2.6,
 qwen/qwen3.5-35b-a3b-20260224,Qwen3.5-35B-A3B,qwen,0.14,1.0,0.05
-qwen/qwen3.5-9b-20260310,Qwen3.5-9B,qwen,0.082,0.12,0.073
+qwen/qwen3.5-9b-20260310,Qwen3.5-9B,qwen,0.085,0.125,0.0765
 qwen/qwen3.5-flash-20260224,Qwen3.5-Flash,qwen,0.065,0.26,
 qwen/qwen3.6-27b-20260422,Qwen3.6 27B,qwen,0.32,3.2,
 qwen/qwen3.6-35b-a3b-20260415,Qwen3.6 35B A3B,qwen,0.12,0.9,0.108
@@ -166,7 +166,7 @@ qwen/qwen3.6-plus-04-02,Qwen3.6 Plus,qwen,0.325,1.95,
 qwen/qwen3.7-flash-20260727,Qwen3.7 Flash,qwen,0.03,0.13,0.006
 qwen/qwen3.7-max-20260520,Qwen3.7 Max,qwen,1.475,4.425,0.295
 qwen/qwen3.7-plus-20260602,Qwen3.7 Plus,qwen,0.32,1.28,0.064
-qwen/qwen3.8-27b-20260814,Qwen3.8 27B,qwen,0.45,3.0,0.1
+qwen/qwen3.8-27b-20260814,Qwen3.8 27B,qwen,0.035,1.5,0.0175
 qwen/qwen3.8-flash-20260826,Qwen3.8 Flash,qwen,0.15,0.47,0.016
 qwen/qwen3.8-max-20260902,Qwen3.8 Max (0902),qwen,2.0,6.0,0.25
 qwen/qwen4-35b-a3b-20261203,Qwen4 35B A3B,qwen,0.024,0.144,0.0012
@@ -197,7 +197,7 @@ z-ai/glm-5-turbo-20260315,GLM 5 Turbo,z-ai,1.2,4.0,0.24
 z-ai/glm-5.1-20260406,GLM 5.1,z-ai,1.4,4.4,0.26
 z-ai/glm-5.2-20260616,GLM 5.2,z-ai,0.62,2.42,0.14
 z-ai/glm-5.3-20260816,GLM 5.3,z-ai,0.0697,1.4,0.0689
-z-ai/glm-5.3-flash-20260826,GLM 5.3 Flash,z-ai,0.074,0.24,0.02
+z-ai/glm-5.3-flash-20260826,GLM 5.3 Flash,z-ai,0.042,0.184,0.041
 z-ai/glm-5.3-flashx-20260918,GLM 5.3 FlashX,z-ai,0.37,1.25,0.075
 z-ai/glm-5.4-20261202,GLM 5.4,z-ai,1.4,4.4,0.26
 z-ai/glm-5v-turbo-20260401,GLM 5V Turbo,z-ai,1.2,4.0,0.24
